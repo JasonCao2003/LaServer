@@ -1,12 +1,12 @@
-package com.laserver.api.service.legacy;
+package com.laserver.api.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.http.ResponseEntity;
 
-public interface AuthOperations {
+public interface AuthService {
 
     /**
      * {@code POST /service/auth/api/v1/token}
      */
-    ResponseEntity<JsonNode> getAuthToken(LegacyApiRequest request);
+    ResponseEntity<JsonNode> getAuthToken(ApiRequest request);
 }

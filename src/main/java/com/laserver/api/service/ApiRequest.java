@@ -1,4 +1,4 @@
-package com.laserver.api.service.legacy;
+package com.laserver.api.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.http.HttpHeaders;
@@ -8,10 +8,10 @@ import org.springframework.util.MultiValueMap;
 import java.net.URI;
 
 /**
- * Request data consumed by the legacy business handlers.
+ * Request data consumed by the API service methods.
  * The web layer supplies the remote address and preserves the original headers and body.
  */
-public interface LegacyApiRequest {
+public interface ApiRequest {
 
     HttpMethod method();
 

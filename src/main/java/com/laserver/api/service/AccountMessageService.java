@@ -1,34 +1,34 @@
-package com.laserver.api.service.legacy;
+package com.laserver.api.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.http.ResponseEntity;
 
-public interface AccountMessageOperations {
+public interface AccountMessageService {
 
     /**
      * {@code POST /account/get_pending_messages}
      */
-    ResponseEntity<JsonNode> getPendingMessages(LegacyApiRequest request);
+    ResponseEntity<JsonNode> getPendingMessages(ApiRequest request);
 
     /**
      * {@code POST /account/chat/send}
      */
-    ResponseEntity<JsonNode> sendChatMessage(LegacyApiRequest request);
+    ResponseEntity<JsonNode> sendChatMessage(ApiRequest request);
 
     /**
      * {@code POST /account/send}
      * {@code POST /account/send_message}
      */
-    ResponseEntity<JsonNode> sendMessage(LegacyApiRequest request);
+    ResponseEntity<JsonNode> sendMessage(ApiRequest request);
 
     /**
      * {@code POST /account/give_candle}
      */
-    ResponseEntity<JsonNode> giveCandle(LegacyApiRequest request);
+    ResponseEntity<JsonNode> giveCandle(ApiRequest request);
 
     /**
      * {@code POST /account/claim_message_gift}
      * {@code POST /account/claim_message_gifts}
      */
-    ResponseEntity<JsonNode> claimMessageGift(LegacyApiRequest request);
+    ResponseEntity<JsonNode> claimMessageGift(ApiRequest request);
 }

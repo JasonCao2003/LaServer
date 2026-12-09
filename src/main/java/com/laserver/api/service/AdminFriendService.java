@@ -1,22 +1,22 @@
-package com.laserver.api.service.legacy;
+package com.laserver.api.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.http.ResponseEntity;
 
-public interface AdminFriendOperations {
+public interface AdminFriendService {
 
     /**
      * {@code POST/GET /admin/api/friends_list}
      */
-    ResponseEntity<JsonNode> listFriends(LegacyApiRequest request);
+    ResponseEntity<JsonNode> listFriends(ApiRequest request);
 
     /**
      * {@code POST/GET /admin/api/friends_set}
      */
-    ResponseEntity<JsonNode> setFriends(LegacyApiRequest request);
+    ResponseEntity<JsonNode> setFriends(ApiRequest request);
 
     /**
      * {@code POST/GET /admin/api/friends_clear}
      */
-    ResponseEntity<JsonNode> clearFriends(LegacyApiRequest request);
+    ResponseEntity<JsonNode> clearFriends(ApiRequest request);
 }
