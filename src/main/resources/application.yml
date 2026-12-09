@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: laserver-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/laserver}
+    username: ${DB_USER:laserver}
+    password: ${DB_PASSWORD:}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      column-format: "`%s`"

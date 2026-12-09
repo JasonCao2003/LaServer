@@ -1,0 +1,13 @@
+/target/
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+/src/main/resources/application-local.yml
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+/migration-data/
