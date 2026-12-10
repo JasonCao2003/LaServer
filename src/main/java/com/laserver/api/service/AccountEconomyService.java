@@ -1,47 +1,50 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.economy.BuyCandleWaxRequest;
+import com.laserver.api.dto.economy.RedeemRewardRequest;
+
+import java.util.Map;
 
 public interface AccountEconomyService {
 
     /**
      * {@code POST /account/get_currency}
      */
-    ResponseEntity<JsonNode> getCurrency(ApiRequest request);
+    Map<String, Object> getCurrency(UserSessionRequest req);
 
     /**
      * {@code POST /account/get_event_currency_defs}
      */
-    ResponseEntity<JsonNode> getEventCurrencyDefs(ApiRequest request);
+    Map<String, Object> getEventCurrencyDefs(UserSessionRequest req);
 
     /**
      * {@code POST /account/get_forge_rates}
      */
-    ResponseEntity<JsonNode> getForgeRates(ApiRequest request);
+    Map<String, Object> getForgeRates(UserSessionRequest req);
 
     /**
      * {@code POST /account/redeem_reward}
      */
-    ResponseEntity<JsonNode> redeemReward(ApiRequest request);
+    Map<String, Object> redeemReward(RedeemRewardRequest req);
 
     /**
      * {@code POST /account/get_currency_defs}
      */
-    ResponseEntity<JsonNode> getCurrencyDefs(ApiRequest request);
+    Map<String, Object> getCurrencyDefs();
 
     /**
      * {@code POST /account/get_event_currency}
      */
-    ResponseEntity<JsonNode> getEventCurrency(ApiRequest request);
+    Map<String, Object> getEventCurrency();
 
     /**
      * {@code POST /account/ack_forge_rate_reset}
      */
-    ResponseEntity<JsonNode> ackForgeRateReset(ApiRequest request);
+    Map<String, Object> ackForgeRateReset();
 
     /**
      * {@code POST /account/buy_candle_wax}
      */
-    ResponseEntity<JsonNode> buyCandleWax(ApiRequest request);
+    Map<String, Object> buyCandleWax(BuyCandleWaxRequest req);
 }
