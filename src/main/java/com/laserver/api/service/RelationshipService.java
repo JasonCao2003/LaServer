@@ -1,52 +1,30 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.relationship.BoatFollowRequest;
+import com.laserver.api.dto.relationship.ClaimFreeGiftRequest;
+import com.laserver.api.dto.relationship.SendFreeGiftRequest;
+import com.laserver.api.dto.relationship.UpdateConstellationPagesRequest;
+
+import java.util.Map;
 
 public interface RelationshipService {
 
-    /**
-     * {@code POST /service/relationship/api/v1/get_all_friend_gist}
-     */
-    ResponseEntity<JsonNode> getAllFriendGist(ApiRequest request);
+    Map<String, Object> getAllFriendGist();
 
-    /**
-     * {@code POST /service/relationship/api/v1/get_follower_count}
-     */
-    ResponseEntity<JsonNode> getFollowerCount(ApiRequest request);
+    Map<String, Object> getFollowerCount(UserSessionRequest req);
 
-    /**
-     * {@code POST/OPTIONS /service/relationship/api/v1/update_friend_constellation_pages}
-     */
-    ResponseEntity<JsonNode> updateFriendConstellationPages(ApiRequest request);
+    Map<String, Object> updateFriendConstellationPages(UpdateConstellationPagesRequest req);
 
-    /**
-     * {@code POST /service/relationship/api/v1/free_gifts/get_pending}
-     */
-    ResponseEntity<JsonNode> getPendingFreeGifts(ApiRequest request);
+    Map<String, Object> getPendingFreeGifts(UserSessionRequest req);
 
-    /**
-     * {@code POST/OPTIONS /service/relationship/api/v1/free_gifts/send}
-     */
-    ResponseEntity<JsonNode> sendFreeGift(ApiRequest request);
+    Map<String, Object> sendFreeGift(SendFreeGiftRequest req);
 
-    /**
-     * {@code POST /service/relationship/api/v1/free_gifts/claim}
-     */
-    ResponseEntity<JsonNode> claimFreeGift(ApiRequest request);
+    Map<String, Object> claimFreeGift(ClaimFreeGiftRequest req);
 
-    /**
-     * {@code POST /service/relationship/api/v1/add_follow}
-     */
-    ResponseEntity<JsonNode> relationshipAddFollow(ApiRequest request);
+    Map<String, Object> relationshipAddFollow(BoatFollowRequest req);
 
-    /**
-     * {@code POST /service/relationship/api/v1/set_follow_name}
-     */
-    ResponseEntity<JsonNode> relationshipSetFollowName(ApiRequest request);
+    Map<String, Object> relationshipSetFollowName(BoatFollowRequest req);
 
-    /**
-     * {@code POST /service/relationship/api/v1/delete_follow}
-     */
-    ResponseEntity<JsonNode> relationshipDeleteFollow(ApiRequest request);
+    Map<String, Object> relationshipDeleteFollow(BoatFollowRequest req);
 }

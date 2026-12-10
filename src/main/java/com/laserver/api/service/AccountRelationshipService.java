@@ -1,102 +1,55 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.relationship.CreateInviteRequest;
+import com.laserver.api.dto.relationship.FriendPageQueryRequest;
+import com.laserver.api.dto.relationship.InviteTokenRequest;
+import com.laserver.api.dto.relationship.MaxCountRequest;
+import com.laserver.api.dto.relationship.RemoveRelationshipHintRequest;
+import com.laserver.api.dto.relationship.SetFriendBlockRequest;
+import com.laserver.api.dto.relationship.SetFriendNameRequest;
+import com.laserver.api.dto.relationship.VerifyInviteCodeRequest;
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.Map;
 
 public interface AccountRelationshipService {
 
-    /**
-     * {@code POST /account/get_blocked_friends}
-     */
-    ResponseEntity<JsonNode> getBlockedFriends(ApiRequest request);
+    Map<String, Object> getBlockedFriends(FriendPageQueryRequest req);
 
-    /**
-     * {@code POST /account/set_friend_name}
-     */
-    ResponseEntity<JsonNode> setFriendName(ApiRequest request);
+    Map<String, Object> setFriendName(SetFriendNameRequest req);
 
-    /**
-     * {@code POST /account/set_friend_block}
-     */
-    ResponseEntity<JsonNode> setFriendBlock(ApiRequest request);
+    Map<String, Object> setFriendBlock(SetFriendBlockRequest req);
 
-    /**
-     * {@code POST /account/get_external_friends}
-     */
-    ResponseEntity<JsonNode> getExternalFriends(ApiRequest request);
+    Map<String, Object> getExternalFriends(MaxCountRequest req);
 
-    /**
-     * {@code POST /account/serendipity/get}
-     */
-    ResponseEntity<JsonNode> getSerendipity(ApiRequest request);
+    Map<String, Object> getSerendipity(MaxCountRequest req);
 
-    /**
-     * {@code POST /account/get_relationship_abilities}
-     */
-    ResponseEntity<JsonNode> getRelationshipAbilities(ApiRequest request);
+    Map<String, Object> getRelationshipAbilities(UserSessionRequest req, HttpServletRequest request);
 
-    /**
-     * {@code POST /account/get_invites}
-     */
-    ResponseEntity<JsonNode> getInvites(ApiRequest request);
+    Map<String, Object> getInvites(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_online_friends}
-     */
-    ResponseEntity<JsonNode> getOnlineFriends(ApiRequest request);
+    Map<String, Object> getOnlineFriends(UserSessionRequest req);
 
-    /**
-     * {@code POST/OPTIONS /account/get_friend_statues}
-     */
-    ResponseEntity<JsonNode> getFriendStatues(ApiRequest request);
+    Map<String, Object> getFriendStatues(FriendPageQueryRequest req);
 
-    /**
-     * {@code POST /account/get_friends}
-     */
-    ResponseEntity<JsonNode> getFriends(ApiRequest request);
+    Map<String, Object> getFriends(FriendPageQueryRequest req);
 
-    /**
-     * {@code POST /account/trust/get_trust_tier_defs}
-     */
-    ResponseEntity<JsonNode> getTrustTierDefs(ApiRequest request);
+    Map<String, Object> getTrustTierDefs();
 
-    /**
-     * {@code POST /account/trust/get_trust_group_defs}
-     */
-    ResponseEntity<JsonNode> getTrustGroupDefs(ApiRequest request);
+    Map<String, Object> getTrustGroupDefs(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/trust/get_trust_activity_defs}
-     */
-    ResponseEntity<JsonNode> getTrustActivityDefs(ApiRequest request);
+    Map<String, Object> getTrustActivityDefs(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/create_invite}
-     */
-    ResponseEntity<JsonNode> createInvite(ApiRequest request);
+    Map<String, Object> createInvite(CreateInviteRequest req);
 
-    /**
-     * {@code POST /account/code/verify}
-     */
-    ResponseEntity<JsonNode> verifyInviteCode(ApiRequest request);
+    Map<String, Object> verifyInviteCode(VerifyInviteCodeRequest req);
 
-    /**
-     * {@code POST /account/check_invite}
-     */
-    ResponseEntity<JsonNode> checkInvite(ApiRequest request);
+    Map<String, Object> checkInvite(InviteTokenRequest req);
 
-    /**
-     * {@code POST /account/accept_invite}
-     */
-    ResponseEntity<JsonNode> acceptInvite(ApiRequest request);
+    Map<String, Object> acceptInvite(InviteTokenRequest req);
 
-    /**
-     * {@code POST /account/delete_invite}
-     */
-    ResponseEntity<JsonNode> deleteInvite(ApiRequest request);
+    Map<String, Object> deleteInvite(InviteTokenRequest req);
 
-    /**
-     * {@code POST /account/remove_relationship_hint}
-     */
-    ResponseEntity<JsonNode> removeRelationshipHint(ApiRequest request);
+    Map<String, Object> removeRelationshipHint(RemoveRelationshipHintRequest req);
 }
