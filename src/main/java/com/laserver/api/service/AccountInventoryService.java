@@ -1,133 +1,69 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.inventory.BuffRemoveRequest;
+import com.laserver.api.dto.inventory.CollectCollectibleRequest;
+import com.laserver.api.dto.inventory.CollectPickupBatchRequest;
+import com.laserver.api.dto.inventory.ConsumeItemRequest;
+import com.laserver.api.dto.inventory.LevelPickupsRequest;
+import com.laserver.api.dto.inventory.RemoteOutfitRequest;
+import com.laserver.api.dto.inventory.SetCheckpointRequest;
+import com.laserver.api.dto.inventory.SetOutfitRequest;
+import com.laserver.api.dto.inventory.UnlockAckRequest;
+import com.laserver.api.dto.inventory.WingBuffDepositRequest;
+import com.laserver.api.dto.inventory.WingBuffNamesRequest;
+
+import java.util.Map;
 
 public interface AccountInventoryService {
 
-    /**
-     * {@code POST /account/consumable/get_consumable_defs}
-     */
-    ResponseEntity<JsonNode> getConsumableDefs(ApiRequest request);
+    Map<String, Object> getConsumableDefs();
 
-    /**
-     * {@code POST /account/consumable/get_consumables}
-     */
-    ResponseEntity<JsonNode> getConsumables(ApiRequest request);
+    Map<String, Object> getConsumables(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/consumable/consume_item1}
-     */
-    ResponseEntity<JsonNode> consumeItem1(ApiRequest request);
+    Map<String, Object> getConsumables1(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_unlocks}
-     */
-    ResponseEntity<JsonNode> getUnlocks(ApiRequest request);
+    Map<String, Object> consumeItem1(ConsumeItemRequest req);
 
-    /**
-     * {@code POST /account/get_collectibles}
-     */
-    ResponseEntity<JsonNode> getCollectibles(ApiRequest request);
+    Map<String, Object> getUnlocks(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/wing_buffs/get}
-     */
-    ResponseEntity<JsonNode> getWingBuffs(ApiRequest request);
+    Map<String, Object> ackUnlock(UnlockAckRequest req);
 
-    /**
-     * {@code POST /account/wing_buffs/collect}
-     */
-    ResponseEntity<JsonNode> wingBuffsCollect(ApiRequest request);
+    Map<String, Object> getCollectibles(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/collect_collectible}
-     */
-    ResponseEntity<JsonNode> collectCollectible(ApiRequest request);
+    Map<String, Object> collectCollectible(CollectCollectibleRequest req);
 
-    /**
-     * {@code POST /account/wing_buffs/drop}
-     */
-    ResponseEntity<JsonNode> wingBuffsDrop(ApiRequest request);
+    Map<String, Object> ackCollectible();
 
-    /**
-     * {@code POST /account/wing_buffs/deposit}
-     */
-    ResponseEntity<JsonNode> wingBuffsDeposit(ApiRequest request);
+    Map<String, Object> getWingBuffs(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/wing_buffs/convert}
-     */
-    ResponseEntity<JsonNode> wingBuffsConvert(ApiRequest request);
+    Map<String, Object> wingBuffsCollect(WingBuffNamesRequest req);
 
-    /**
-     * {@code POST /account/buff/get_buffs1}
-     */
-    ResponseEntity<JsonNode> getBuffs1(ApiRequest request);
+    Map<String, Object> wingBuffsDrop(WingBuffNamesRequest req);
 
-    /**
-     * {@code POST /account/buff/get_buffs}
-     */
-    ResponseEntity<JsonNode> getBuffs(ApiRequest request);
+    Map<String, Object> wingBuffsDeposit(WingBuffDepositRequest req);
 
-    /**
-     * {@code POST /account/buff/remove_buff1}
-     * {@code POST /account/buff/remove_buff}
-     */
-    ResponseEntity<JsonNode> removeBuff1(ApiRequest request);
+    Map<String, Object> wingBuffsConvert(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_checkpoints}
-     */
-    ResponseEntity<JsonNode> getCheckpoints(ApiRequest request);
+    Map<String, Object> getBuffDefs();
 
-    /**
-     * {@code POST /account/consumable/get_consumables1}
-     */
-    ResponseEntity<JsonNode> getConsumables1(ApiRequest request);
+    Map<String, Object> getBuffs(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_outfit}
-     */
-    ResponseEntity<JsonNode> getOutfit(ApiRequest request);
+    Map<String, Object> getBuffs1(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_level_pickups}
-     */
-    ResponseEntity<JsonNode> getLevelPickups(ApiRequest request);
+    Map<String, Object> removeBuff1(BuffRemoveRequest req);
 
-    /**
-     * {@code POST /account/ack_collectible}
-     */
-    ResponseEntity<JsonNode> ackCollectible(ApiRequest request);
+    Map<String, Object> getCheckpoints(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/buff/get_buff_defs}
-     */
-    ResponseEntity<JsonNode> getBuffDefs(ApiRequest request);
+    Map<String, Object> setCheckpoint(SetCheckpointRequest req);
 
-    /**
-     * {@code POST /account/set_outfit}
-     */
-    ResponseEntity<JsonNode> setOutfit(ApiRequest request);
+    Map<String, Object> getOutfit(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/set_checkpoint}
-     */
-    ResponseEntity<JsonNode> setCheckpoint(ApiRequest request);
+    Map<String, Object> setOutfit(SetOutfitRequest req);
 
-    /**
-     * {@code POST /account/collect_pickup_batch}
-     */
-    ResponseEntity<JsonNode> collectPickupBatch(ApiRequest request);
+    Map<String, Object> getRemoteOutfit(RemoteOutfitRequest req);
 
-    /**
-     * {@code POST /account/ack_unlock}
-     */
-    ResponseEntity<JsonNode> ackUnlock(ApiRequest request);
+    Map<String, Object> getLevelPickups(LevelPickupsRequest req);
 
-    /**
-     * {@code POST /account/get_remote_outfit}
-     */
-    ResponseEntity<JsonNode> getRemoteOutfit(ApiRequest request);
+    Map<String, Object> collectPickupBatch(CollectPickupBatchRequest req);
 }
