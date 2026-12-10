@@ -1,22 +1,25 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.status.StatusUnlockAddRequest;
+import com.laserver.api.dto.status.StatusUnlockDeleteRequest;
+
+import java.util.Map;
 
 public interface StatusService {
 
     /**
      * {@code POST /service/status/api/v1/add_unlock}
      */
-    ResponseEntity<JsonNode> addUnlock(ApiRequest request);
+    Map<String, Object> addUnlock(StatusUnlockAddRequest req);
 
     /**
      * {@code POST /service/status/api/v1/delete_unlock}
      */
-    ResponseEntity<JsonNode> deleteUnlock(ApiRequest request);
+    Map<String, Object> deleteUnlock(StatusUnlockDeleteRequest req);
 
     /**
      * {@code POST /service/status/api/v1/get_unlocks}
      */
-    ResponseEntity<JsonNode> getUnlocksStatus(ApiRequest request);
+    Map<String, Object> getUnlocksStatus(UserSessionRequest req);
 }

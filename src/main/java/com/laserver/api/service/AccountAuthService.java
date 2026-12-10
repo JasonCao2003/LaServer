@@ -1,27 +1,31 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.auth.AccountCreateRequest;
+import com.laserver.api.dto.auth.AccountLoginRequest;
+import com.laserver.api.dto.auth.AuthCreateRequest;
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.Map;
 
 public interface AccountAuthService {
 
     /**
      * {@code POST /account/auth/create}
      */
-    ResponseEntity<JsonNode> authCreate(ApiRequest request);
+    Map<String, Object> authCreate(AuthCreateRequest req, HttpServletRequest request);
 
     /**
      * {@code POST /account/create}
      */
-    ResponseEntity<JsonNode> createAccount(ApiRequest request);
+    Map<String, Object> createAccount(AccountCreateRequest req, HttpServletRequest request);
 
     /**
      * {@code POST /account/auth/login}
      */
-    ResponseEntity<JsonNode> authLogin(ApiRequest request);
+    Map<String, Object> authLogin(AccountLoginRequest req, HttpServletRequest request);
 
     /**
      * {@code POST /account/login}
      */
-    ResponseEntity<JsonNode> login(ApiRequest request);
+    Map<String, Object> login(AccountLoginRequest req, HttpServletRequest request);
 }
