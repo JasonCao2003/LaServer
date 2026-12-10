@@ -66,6 +66,7 @@
         </dependency>
     </dependencies>
     <build>
+        <directory>${project.basedir}/build</directory>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
