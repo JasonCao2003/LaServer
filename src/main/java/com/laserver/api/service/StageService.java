@@ -1,34 +1,36 @@
 package com.laserver.api.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.fasterxml.jackson.databind.JsonNode;
+import com.laserver.api.dto.stage.StageGetRequest;
+import com.laserver.api.dto.stage.StageSetRequest;
 import com.laserver.api.pojo.Stage;
-import org.springframework.http.ResponseEntity;
+
+import java.util.Map;
 
 public interface StageService extends IService<Stage> {
 
     /**
      * {@code POST /service/stage/api/v1/get}
      */
-    ResponseEntity<JsonNode> getStage(ApiRequest request);
+    Map<String, Object> getStage(StageGetRequest req);
 
     /**
      * {@code POST /service/stage/api/v1/set}
      */
-    ResponseEntity<JsonNode> setStage(ApiRequest request);
+    Map<String, Object> setStage(StageSetRequest req);
 
     /**
      * {@code POST /service/stage/api/v1/friends_in_apartments}
      */
-    ResponseEntity<JsonNode> friendsInApartments(ApiRequest request);
+    Map<String, Object> friendsInApartments();
 
     /**
      * {@code POST /service/stage/api/v1/leave_apartment}
      */
-    ResponseEntity<JsonNode> leaveApartment(ApiRequest request);
+    Map<String, Object> leaveApartment();
 
     /**
      * {@code POST /service/stage/api/v1/update_apartment_status}
      */
-    ResponseEntity<JsonNode> updateApartmentStatus(ApiRequest request);
+    Map<String, Object> updateApartmentStatus();
 }

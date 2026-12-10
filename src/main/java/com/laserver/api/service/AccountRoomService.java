@@ -1,22 +1,25 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.room.FindPreviousOrEmptyRequest;
+import com.laserver.api.dto.room.JoinFriendGameRequest;
+import com.laserver.api.dto.room.SetJoinableRequest;
+
+import java.util.Map;
 
 public interface AccountRoomService {
 
     /**
      * {@code POST /account/join_friend_game}
      */
-    ResponseEntity<JsonNode> joinFriendGame(ApiRequest request);
+    Map<String, Object> joinFriendGame(JoinFriendGameRequest req);
 
     /**
      * {@code POST /account/find_previous_or_empty}
      */
-    ResponseEntity<JsonNode> findPreviousOrEmpty(ApiRequest request);
+    Map<String, Object> findPreviousOrEmpty(FindPreviousOrEmptyRequest req);
 
     /**
      * {@code POST /account/set_joinable}
      */
-    ResponseEntity<JsonNode> setJoinable(ApiRequest request);
+    Map<String, Object> setJoinable(SetJoinableRequest req);
 }

@@ -1,37 +1,41 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import com.laserver.api.dto.recording.RecordingCreateRequest;
+import com.laserver.api.dto.recording.RecordingGetRequest;
+import com.laserver.api.dto.recording.RecordingUpdateRequest;
 import org.springframework.http.ResponseEntity;
+
+import java.util.Map;
 
 public interface RecordingService {
 
     /**
      * {@code POST /service/recording/api/v1/create}
      */
-    ResponseEntity<JsonNode> recordingCreate(ApiRequest request);
+    Map<String, Object> recordingCreate(RecordingCreateRequest req);
 
     /**
      * {@code POST /service/recording/api/v1/get}
      */
-    ResponseEntity<JsonNode> recordingGet(ApiRequest request);
+    Map<String, Object> recordingGet(RecordingGetRequest req);
 
     /**
      * {@code POST /service/recording/api/v2/create}
      */
-    ResponseEntity<JsonNode> recordingV2Create(ApiRequest request);
+    Map<String, Object> recordingV2Create(RecordingCreateRequest req, String publicBase);
 
     /**
      * {@code POST /service/recording/api/v2/update}
      */
-    ResponseEntity<JsonNode> recordingV2Update(ApiRequest request);
+    Map<String, Object> recordingV2Update(RecordingUpdateRequest req, String publicBase);
 
     /**
      * {@code POST /service/recording/api/v2/get}
      */
-    ResponseEntity<JsonNode> recordingV2Get(ApiRequest request);
+    Map<String, Object> recordingV2Get(RecordingGetRequest req, String publicBase);
 
     /**
      * {@code GET /ugc/<path:subpath>}
      */
-    ResponseEntity<byte[]> serveRecordingUgc(String subpath, ApiRequest request);
+    ResponseEntity<byte[]> serveRecordingUgc(String subpath, String rangeHeader);
 }
