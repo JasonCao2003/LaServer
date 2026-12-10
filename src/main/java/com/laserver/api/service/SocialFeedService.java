@@ -1,77 +1,81 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.socialfeed.SocialFeedActionRequest;
+import com.laserver.api.dto.socialfeed.SocialFeedCreateRequest;
+import com.laserver.api.dto.socialfeed.SocialFeedGetByIdsRequest;
+import com.laserver.api.dto.socialfeed.SocialFeedQueryRequest;
+
+import java.util.Map;
 
 public interface SocialFeedService {
 
     /**
      * {@code POST /service/social-feed/api/v2/get_curated_feeds}
      */
-    ResponseEntity<JsonNode> getCuratedFeed(ApiRequest request);
+    Map<String, Object> getCuratedFeed(SocialFeedQueryRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/get_user_feeds}
      */
-    ResponseEntity<JsonNode> getUserFeedsV1(ApiRequest request);
+    Map<String, Object> getUserFeedsV1(SocialFeedQueryRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/get_by_ids}
      */
-    ResponseEntity<JsonNode> getByIdsV1(ApiRequest request);
+    Map<String, Object> getByIdsV1(SocialFeedGetByIdsRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/create}
      */
-    ResponseEntity<JsonNode> socialFeedCreate(ApiRequest request);
+    Map<String, Object> socialFeedCreate(SocialFeedCreateRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/hide}
      */
-    ResponseEntity<JsonNode> socialFeedHide(ApiRequest request);
+    Map<String, Object> socialFeedHide(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/like}
      */
-    ResponseEntity<JsonNode> like(ApiRequest request);
+    Map<String, Object> like(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/super_like}
      */
-    ResponseEntity<JsonNode> socialFeedSuperLike(ApiRequest request);
+    Map<String, Object> socialFeedSuperLike(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/delete}
      */
-    ResponseEntity<JsonNode> socialFeedDelete(ApiRequest request);
+    Map<String, Object> socialFeedDelete(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/edit}
      */
-    ResponseEntity<JsonNode> socialFeedEdit(ApiRequest request);
+    Map<String, Object> socialFeedEdit(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/get_reactions}
      */
-    ResponseEntity<JsonNode> socialFeedGetReactions(ApiRequest request);
+    Map<String, Object> socialFeedGetReactions(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v2/comments}
      */
-    ResponseEntity<JsonNode> socialFeedComments(ApiRequest request);
+    Map<String, Object> socialFeedComments(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v1/report}
      */
-    ResponseEntity<JsonNode> socialFeedReport(ApiRequest request);
+    Map<String, Object> socialFeedReport(SocialFeedActionRequest req);
 
     /**
      * {@code POST /service/social-feed/api/v2/get_penpals}
      */
-    ResponseEntity<JsonNode> socialFeedGetPenpals(ApiRequest request);
+    Map<String, Object> socialFeedGetPenpals();
 
     /**
      * {@code POST /service/social-feed/api/v2/get_penpal_by_id}
      */
-    ResponseEntity<JsonNode> socialFeedGetPenpalById(ApiRequest request);
+    Map<String, Object> socialFeedGetPenpalById(SocialFeedActionRequest req);
 }

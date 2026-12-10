@@ -1,37 +1,40 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.socialfeed.SocialFeedActionRequest;
+import com.laserver.api.dto.socialfeed.SocialFeedCreateRequest;
+import com.laserver.api.dto.socialfeed.SocialFeedQueryRequest;
+
+import java.util.Map;
 
 public interface AccountSocialFeedService {
 
     /**
      * {@code POST /account/social_feed/create}
      */
-    ResponseEntity<JsonNode> createSocialFeed(ApiRequest request);
+    Map<String, Object> createSocialFeed(SocialFeedCreateRequest req);
 
     /**
      * {@code POST /account/social_feed/get_user_feeds}
      */
-    ResponseEntity<JsonNode> getUserFeeds(ApiRequest request);
+    Map<String, Object> getUserFeeds(SocialFeedQueryRequest req);
 
     /**
      * {@code POST /account/social_feed/get_curated_feeds}
      */
-    ResponseEntity<JsonNode> getCuratedFeeds(ApiRequest request);
+    Map<String, Object> getCuratedFeeds(SocialFeedQueryRequest req);
 
     /**
      * {@code POST /account/social_feed/get_reactions}
      */
-    ResponseEntity<JsonNode> getSocialFeedReactions(ApiRequest request);
+    Map<String, Object> getSocialFeedReactions(SocialFeedActionRequest req);
 
     /**
      * {@code POST /account/social_feed/like}
      */
-    ResponseEntity<JsonNode> socialFeedLike(ApiRequest request);
+    Map<String, Object> socialFeedLike(SocialFeedActionRequest req);
 
     /**
      * {@code POST /account/social_feed/delete}
      */
-    ResponseEntity<JsonNode> deleteSocialFeed(ApiRequest request);
+    Map<String, Object> deleteSocialFeed(SocialFeedActionRequest req);
 }
