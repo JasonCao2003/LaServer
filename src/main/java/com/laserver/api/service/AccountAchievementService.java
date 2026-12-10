@@ -1,32 +1,34 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.achievement.SetAchievementStatsRequest;
+import com.laserver.api.dto.common.UserSessionRequest;
+
+import java.util.Map;
 
 public interface AccountAchievementService {
 
     /**
      * {@code POST /account/get_achievement_stats_tracking}
      */
-    ResponseEntity<JsonNode> getAchievementStatsTracking(ApiRequest request);
+    Map<String, Object> getAchievementStatsTracking(UserSessionRequest req);
 
     /**
      * {@code POST /account/set_achievement_stats}
      */
-    ResponseEntity<JsonNode> setAchievementStats(ApiRequest request);
+    Map<String, Object> setAchievementStats(SetAchievementStatsRequest req);
 
     /**
      * {@code POST /account/get_achievements}
      */
-    ResponseEntity<JsonNode> getAchievements(ApiRequest request);
+    Map<String, Object> getAchievements(UserSessionRequest req);
 
     /**
      * {@code POST /account/get_achievement_stats}
      */
-    ResponseEntity<JsonNode> getAchievementStats(ApiRequest request);
+    Map<String, Object> getAchievementStats(UserSessionRequest req);
 
     /**
      * {@code POST /account/get_achievement_defs}
      */
-    ResponseEntity<JsonNode> getAchievementDefs(ApiRequest request);
+    Map<String, Object> getAchievementDefs(UserSessionRequest req);
 }

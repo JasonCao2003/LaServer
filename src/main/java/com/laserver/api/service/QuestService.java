@@ -1,37 +1,23 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.quest.QuestCreateRequest;
+import com.laserver.api.dto.quest.QuestNamesRequest;
+import com.laserver.api.dto.quest.QuestUpdateRequest;
+
+import java.util.Map;
 
 public interface QuestService {
 
-    /**
-     * {@code POST /service/quest/api/v1/check_for_previous_completion}
-     */
-    ResponseEntity<JsonNode> checkForPreviousCompletion(ApiRequest request);
+    Map<String, Object> checkForPreviousCompletion(QuestNamesRequest req);
 
-    /**
-     * {@code POST /service/quest/api/v1/get_player_quests}
-     */
-    ResponseEntity<JsonNode> getPlayerQuests(ApiRequest request);
+    Map<String, Object> getPlayerQuests(UserSessionRequest req);
 
-    /**
-     * {@code POST /service/quest/api/v1/get_player_quests_by_name}
-     */
-    ResponseEntity<JsonNode> getPlayerQuestsByName(ApiRequest request);
+    Map<String, Object> getPlayerQuestsByName(QuestNamesRequest req);
 
-    /**
-     * {@code POST /service/quest/api/v1/get_quest_schedule}
-     */
-    ResponseEntity<JsonNode> getQuestSchedule(ApiRequest request);
+    Map<String, Object> getQuestSchedule();
 
-    /**
-     * {@code POST /service/quest/api/v1/create}
-     */
-    ResponseEntity<JsonNode> questCreate(ApiRequest request);
+    Map<String, Object> questCreate(QuestCreateRequest req);
 
-    /**
-     * {@code POST /service/quest/api/v1/update_quest}
-     */
-    ResponseEntity<JsonNode> questUpdate(ApiRequest request);
+    Map<String, Object> questUpdate(QuestUpdateRequest req);
 }

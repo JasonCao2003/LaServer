@@ -1,67 +1,34 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.quest.ClaimWorldQuestRequest;
+import com.laserver.api.dto.quest.SeasonQuestActionRequest;
+
+import java.util.Map;
 
 public interface AccountQuestService {
 
-    /**
-     * {@code POST /account/get_daily_quests}
-     */
-    ResponseEntity<JsonNode> getDailyQuests(ApiRequest request);
+    Map<String, Object> getDailyQuests();
 
-    /**
-     * {@code POST /account/get_weekly_quests}
-     */
-    ResponseEntity<JsonNode> getWeeklyQuests(ApiRequest request);
+    Map<String, Object> getWeeklyQuests();
 
-    /**
-     * {@code POST /account/get_season_quests_v2}
-     */
-    ResponseEntity<JsonNode> getSeasonQuestsV2(ApiRequest request);
+    Map<String, Object> getSeasonQuestsV2();
 
-    /**
-     * {@code POST /account/get_season_pass_defs}
-     */
-    ResponseEntity<JsonNode> getSeasonPassDefs(ApiRequest request);
+    Map<String, Object> getSeasonPassDefs();
 
-    /**
-     * {@code POST /account/quest/get_quest_defs}
-     */
-    ResponseEntity<JsonNode> getQuestDefs(ApiRequest request);
+    String getQuestDefs();
 
-    /**
-     * {@code POST /account/season_finalize}
-     */
-    ResponseEntity<JsonNode> seasonFinalize(ApiRequest request);
+    Map<String, Object> seasonFinalize(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/season_start}
-     */
-    ResponseEntity<JsonNode> seasonStart(ApiRequest request);
+    Map<String, Object> seasonStart(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/activate_season_quest}
-     */
-    ResponseEntity<JsonNode> activateSeasonQuest(ApiRequest request);
+    Map<String, Object> activateSeasonQuest(SeasonQuestActionRequest req);
 
-    /**
-     * {@code POST /account/claim_season_quest_reward}
-     */
-    ResponseEntity<JsonNode> claimSeasonQuestReward(ApiRequest request);
+    Map<String, Object> claimSeasonQuestReward(SeasonQuestActionRequest req);
 
-    /**
-     * {@code POST /account/get_season_quests}
-     */
-    ResponseEntity<JsonNode> getSeasonQuests(ApiRequest request);
+    Map<String, Object> getSeasonQuests(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/get_account_world_quests}
-     */
-    ResponseEntity<JsonNode> getAccountWorldQuests(ApiRequest request);
+    Map<String, Object> getAccountWorldQuests(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/claim_quest_reward}
-     */
-    ResponseEntity<JsonNode> claimQuestReward(ApiRequest request);
+    Map<String, Object> claimQuestReward(ClaimWorldQuestRequest req);
 }
