@@ -1,3 +1,10 @@
+server:
+  port: ${SERVER_PORT:8443}
+  ssl:
+    enabled: ${LASERVER_SSL_ENABLED:true}
+    certificate: ${LASERVER_SSL_CERT:file:data/ssl/server.crt}
+    certificate-private-key: ${LASERVER_SSL_KEY:file:data/ssl/server.key}
+
 spring:
   application:
     name: laserver-api
