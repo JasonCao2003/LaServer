@@ -1,0 +1,80 @@
+name: Release LaServer All-In-One
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout LaServer
+        uses: actions/checkout@v4
+        with:
+          path: LaServer
+
+      - name: Checkout LaRoom
+        uses: actions/checkout@v4
+        with:
+          repository: JasonCao2003/LaRoom
+          path: LaRoom
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Install native build tools for LaRoom
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake curl
+
+      - name: Build LaServer
+        working-directory: LaServer
+        run: mvn -B -ntp clean package
+
+      - name: Build LaRoom and SkyENet JNI
+        working-directory: LaRoom
+        run: |
+          mvn -B -ntp verify
+          curl --fail --silent --show-error --location --retry 3 \
+            https://registry.npmjs.org/sky-enet/-/sky-enet-0.1.5.tgz -o /tmp/sky-enet.tgz
+          echo '849129614d2681b48a954b17448583271639ee75c93905a73753b85789719f1b65856c2a250979d5fd932087c63c5cdf2a0c5a145fe1a76217a88c9a4af81bdf  /tmp/sky-enet.tgz' | sha512sum --check
+          mkdir -p target/sky-enet
+          tar -xzf /tmp/sky-enet.tgz -C target/sky-enet --strip-components=1 \
+            package/enet package/package.json package/LICENSE
+          rm -f /tmp/sky-enet.tgz
+          cmake -S src/main/native -B target/native -DCMAKE_BUILD_TYPE=Release -DSKY_ENET_MODULE="$PWD/target/sky-enet"
+          cmake --build target/native --parallel
+
+      - name: Package All-In-One Linux x64 bundle
+        run: |
+          mkdir -p dist/laserver-all-in-one/laroom/native dist/laserver-all-in-one/laroom/licenses
+          cp LaServer/build/laserver-api-0.1.0-SNAPSHOT.jar dist/laserver-all-in-one/laserver-api.jar
+          cp -r LaServer/data dist/laserver-all-in-one/data
+          cp LaServer/scripts/start.sh dist/laserver-all-in-one/start.sh
+          chmod +x dist/laserver-all-in-one/start.sh
+          cp LaRoom/target/laroom-0.1.0-SNAPSHOT.jar dist/laserver-all-in-one/laroom/laroom.jar
+          cp LaRoom/target/native/liblaroom_skyenet.so dist/laserver-all-in-one/laroom/native/
+          cp LaRoom/target/sky-enet/LICENSE dist/laserver-all-in-one/laroom/licenses/sky-enet.txt
+          cp LaRoom/target/sky-enet/enet/LICENSE dist/laserver-all-in-one/laroom/licenses/enet.txt
+          tar -C dist -czf LaServer-AllInOne-linux-x64.tar.gz laserver-all-in-one
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaServer-AllInOne-linux-x64
+          path: LaServer-AllInOne-linux-x64.tar.gz
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: LaServer-AllInOne-linux-x64.tar.gz
