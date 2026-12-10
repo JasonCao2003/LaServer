@@ -1,17 +1,18 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+
+import java.util.Map;
 
 public interface TrustService {
 
     /**
      * {@code POST /service/trust/api/v1/get_capped}
      */
-    ResponseEntity<JsonNode> getCapped(ApiRequest request);
+    Map<String, Object> getCapped(UserSessionRequest req, String remoteIp, String userAgent);
 
     /**
      * {@code POST /service/trust/api/v1/get}
      */
-    ResponseEntity<JsonNode> getTrust(ApiRequest request);
+    Map<String, Object> getTrust();
 }

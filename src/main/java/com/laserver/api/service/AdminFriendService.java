@@ -1,22 +1,25 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.admin.AdminFriendClearRequest;
+import com.laserver.api.dto.admin.AdminFriendListRequest;
+import com.laserver.api.dto.admin.AdminFriendSetRequest;
+
+import java.util.Map;
 
 public interface AdminFriendService {
 
     /**
      * {@code POST/GET /admin/api/friends_list}
      */
-    ResponseEntity<JsonNode> listFriends(ApiRequest request);
+    Map<String, Object> listFriends(AdminFriendListRequest req);
 
     /**
      * {@code POST/GET /admin/api/friends_set}
      */
-    ResponseEntity<JsonNode> setFriends(ApiRequest request);
+    Map<String, Object> setFriends(AdminFriendSetRequest req);
 
     /**
      * {@code POST/GET /admin/api/friends_clear}
      */
-    ResponseEntity<JsonNode> clearFriends(ApiRequest request);
+    Map<String, Object> clearFriends(AdminFriendClearRequest req);
 }

@@ -1,12 +1,13 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.starwatch.StarwatchAuthRequest;
+
+import java.util.Map;
 
 public interface StarwatchAuthService {
 
     /**
      * {@code POST /starwatch/auth/api/v1/auth}
      */
-    ResponseEntity<JsonNode> authenticate(ApiRequest request);
+    Map<String, Object> authenticate(StarwatchAuthRequest req);
 }
