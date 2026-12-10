@@ -96,7 +96,7 @@ start_all() {
     LASERVER_AUTO_AUTH_ENABLED="${LASERVER_AUTO_AUTH_ENABLED:-true}" \
     nohup java -jar "$LASERVER_JAR" >"$LASERVER_LOG" 2>&1 &
     echo $! >"$LASERVER_PID"
-    echo "LaServer 已启动 (PID $(cat "$LASERVER_PID"), HTTPS :$SERVER_PORT, 免MySQL模式)"
+    echo "LaServer 已启动 (PID $(cat "$LASERVER_PID"), HTTPS :$SERVER_PORT, H2)"
   fi
 
   if [[ -f "$LAROOM_JAR" && -f "$LAROOM_NATIVE/liblaroom_skyenet.so" ]]; then

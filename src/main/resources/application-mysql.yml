@@ -1,8 +1,0 @@
-spring:
-  datasource:
-    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/laserver?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${DB_USER:laserver}
-    password: ${DB_PASSWORD:}
-  sql:
-    init:
-      mode: never

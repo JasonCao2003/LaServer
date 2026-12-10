@@ -1,97 +1,51 @@
+# LaServer
 
-## 简介
+LaServer 是为光遇前身 **Sky: Light Awaits** 搭建的私服服务端。它让你在自己的电脑或服务器上开服，用适配的安卓客户端体验早期地图，并邀请朋友一起玩。
 
-**LaServer** 是光遇前身 **Sky: Light Awaits** 的私服服务端。负责处理游戏客户端的账号认证、好友关系、货币与装扮库存、任务成就、邮件公告、神龛留言及房间分配等 HTTPS 业务接口。实时联机同步由配套的 Java 房间服务 [LaRoom](https://github.com/JasonCao2003/LaRoom) 承接。
+## 这个项目能做什么？
 
-### 适配版本
+- **保存游戏进度**。登录后获得的蜡烛、爱心、装扮，以及完成的任务和成就，都由 LaServer 管理。
+- **处理游戏里的社交功能**。好友关系、邮件公告、神龛留言和联机房间分配都由 LaServer 处理。
+- **让玩家在同一房间相遇**。LaServer 负责分配房间，配套的 LaRoom 负责同步房间里的玩家动作。自行开服时，两项服务都要启动才能完整体验联机。[LaRoom 项目](https://github.com/JasonCao2003/LaRoom)
+- **把存档保存在本机**。内置 H2 数据库会在首次启动时自动初始化，存档保存在 `data/db/`，无需另装数据库。
 
-当前主要适配 **Sky: Light Awaits `0.1.8`** 与 **`0.3.11`** 两个移植版本。这两个早期版本原本仅有苹果版，现通过[Canvas](https://github.com/thatskymod/Sky-CotL-Scripts)将地图移植至 **`0.13.4`** 底包，使其能够在 Android 端运行并接入本私服。
+## 我需要什么版本的游戏？
 
-## 环境介绍
+目前主要适配 **`0.1.8` 和 `0.3.11` 的安卓移植版**。这两个早期版本原本只有苹果版。移植版通过 Canvas 把早期地图移到光遇 `0.13.4` 的安卓底包上。开服前请先准备其中一个已适配的客户端。[Canvas 项目](https://github.com/thatskymod/Sky-CotL-Scripts)
 
-| 组件     | 说明                                               |
-| ------ | ------------------------------------------------ |
-| 后端服务   | Java 21、Maven 3.9+、Spring Boot 3.5.8             |
-| 数据库    | 默认内置 H2 文件数据库（免 MySQL，开箱即用）；支持 `--spring.profiles.active=mysql` 切换 MySQL 8.0+ |
-| 实时联机服务 | [LaRoom](https://github.com/JasonCao2003/LaRoom) |
+## 第一次开服
 
-## 使用指南
+如果你只是加入朋友的服务器，准备好上面的客户端，再向朋友要服务器地址即可。下面的步骤适合想自己开服的人。
 
-### 方式一：预编译整合包（推荐，免编译、免 MySQL）
+1. **准备开服电脑**。整合包适用于 Linux x64。先安装 Java 21 运行环境，可在系统软件包管理器中查找 `openjdk-21-jre-headless` 或 `java-21-openjdk-headless`。
+2. **下载整合包**。如果发布页已提供 `LaServer-AllInOne-linux-x64.tar.gz`，下载后解压，进入 `laserver-all-in-one` 文件夹。整合包已经装好 LaServer、LaRoom 和运行配置。如果发布页还没有整合包，可按下文从源码构建。[发布页](https://github.com/JasonCao2003/LaServer/releases)
+3. **启动服务器**。在解压后的文件夹里打开终端，运行 `./start.sh start`。脚本会启动两个服务，并打印客户端连接地址。
+4. **用手机连接**。第一次可以让手机和开服电脑连到同一个 Wi-Fi，在适配客户端中使用上一步打印的地址。账号登录后，进同一张地图试试能否看到朋友。
 
-1. **安装 Java 21 运行环境**：
-   - Ubuntu / Debian：`sudo apt update && sudo apt install -y openjdk-21-jre-headless`
-   - Fedora：`sudo dnf install -y java-21-openjdk-headless`
+## 登录和联机分别走哪个端口？
 
-2. **下载并启动**：
-   从 [GitHub Releases](https://github.com/JasonCao2003/LaServer/releases) 下载 `LaServer-AllInOne-linux-x64.tar.gz`（已整合 `LaServer`、`LaRoom` 与 `data/`），解压后一键启动：
+| 用途 | 默认端口 |
+| --- | --- |
+| 登录、读取存档等游戏请求 | `8443/TCP`（HTTPS） |
+| 房间内的实时联机 | `25565/UDP` |
 
-   ```bash
-   tar -xzf LaServer-AllInOne-linux-x64.tar.gz
-   cd laserver-all-in-one
-   ./start.sh start
-   ```
+如果你能登录却看不到同房间的朋友，可以先用 `./start.sh status` 检查 LaRoom 是否启动，再检查防火墙是否放行联机端口。如果脚本选错了网卡，可用 `PUBLIC_HOST=你的服务器IP ./start.sh start` 手动指定手机能够访问的 IPv4 地址。[房间配置示例](data/config/room_config.example.json)
 
-   - 默认使用 **免 MySQL 模式**（内置 H2 数据库保存在 `data/db/`，首次启动自动建表）。
-   - 脚本会自动检测本机 IP 写入 `data/config/room_config.json`，并同时启动 `LaServer`（HTTPS `8443`）与 `LaRoom`（UDP `25565`）。若本机存在多网卡或代理，可手动指定 IP：`PUBLIC_HOST=<你的IP> ./start.sh start`。
-   - 常用管理命令：`./start.sh {start|stop|restart|status|logs}`。
+## 日常管理
 
-> 若系统需要放行防火墙端口，请按需放行 `8443/tcp` 以及 `25565/udp`。
+在整合包的目录里，用 `./start.sh status` 查看运行状态，`./start.sh logs` 查看日志，`./start.sh stop` 停止服务。备份存档时，先停服，再复制 `data/db/`。
 
-### 方式二：从源码编译部署
+源码仓库还提供账户管理脚本，可以查看账号、封禁或解封、修改货币以及解锁物品。先打包并启动过一次服务，停服后在仓库中运行脚本。解锁功能需要安装 `jq`。如果部署了 Nginx 容器，脚本也能查看最近的访问记录。[账户管理脚本](scripts/laserver-admin.sh)
 
-#### 1. 创建运行环境
+## 从源码构建
 
-##### Ubuntu / Debian
+安装 JDK 21 和 Maven 3.9 或更高版本，在仓库根目录运行 `mvn -B -ntp clean package`。它会运行测试，并生成 `build/laserver-api-0.1.0-SNAPSHOT.jar`。
 
-```bash
-sudo apt update
-sudo apt install -y openjdk-21-jdk maven
-```
+在 Linux 上可以用 `./scripts/start.sh start` 启动。脚本会加载 `data/config/` 内的游戏配置。如果还没有准备 LaRoom，只会启动 LaServer，联机所需的房间服务请按 LaRoom 的说明单独构建。[LaRoom 构建说明](https://github.com/JasonCao2003/LaRoom)
 
-##### Fedora
-
-```bash
-sudo dnf install -y java-21-openjdk-devel maven
-```
-
-#### 2. 编译打包
-
-在 `LaServer` 仓库根目录执行：
-
-```bash
-mvn -B -ntp clean package -DskipTests
-```
-
-打包产物输出至 `build/laserver-api-0.1.0-SNAPSHOT.jar`。
-
-#### 3. 启动服务（免 MySQL 模式）
-
-```bash
-export LASERVER_CONFIG_DIR="$PWD/data/config"
-export LASERVER_AUTO_AUTH_ENABLED=true
-
-java -jar build/laserver-api-0.1.0-SNAPSHOT.jar
-```
-
-如需后台运行：
-
-```bash
-nohup java -jar build/laserver-api-0.1.0-SNAPSHOT.jar > laserver.log 2>&1 &
-```
-
-> 如需使用外部 MySQL 8.0+，先导入 `src/main/resources/schema.sql`，再附加 `--spring.profiles.active=mysql` 并设置 `DB_URL`、`DB_USER`、`DB_PASSWORD` 启动。
-
-服务默认直接监听 HTTPS `8443` 端口。随后请参考 [LaRoom](https://github.com/JasonCao2003/LaRoom) 仓库启动实时房间服务（或直接使用 `./scripts/start.sh start`）。
-
-### 5. 管理脚本
-
-仓库提供交互式管理脚本 [scripts/laserver-admin.sh](scripts/laserver-admin.sh)，支持：
-
-- **账户管理**：查看账户列表、修改账户货币、全物品解锁等功能
-- **请求管理**：实时动态展示最近 10 条请求记录。
+如果想了解客户端会调用哪些接口，以及哪些功能做过实机测试，可以查阅接口清单。[接口清单与实机测试记录](docs/API_ENDPOINTS.md)
 
 ## 鸣谢
 
-- 感谢 **土豆好吃** 提供的 Python 服务，为本项目的接口协议、数据结构与游戏逻辑迁移提供了基础参考。
-- 感谢 [Canvas](https://github.com/thatskymod/Sky-CotL-Scripts) 工具，为客户端适配与地图迁移工作提供了重要支持。
+- 感谢 **土豆好吃** 提供的 Python 服务，为本项目迁移接口协议、数据结构和游戏逻辑提供参考。
+- 感谢 **Canvas** 提供客户端适配和地图移植工具。[Canvas 项目](https://github.com/thatskymod/Sky-CotL-Scripts)

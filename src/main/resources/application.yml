@@ -9,6 +9,7 @@ spring:
   application:
     name: laserver-api
   datasource:
+    driver-class-name: org.h2.Driver
     url: ${DB_URL:jdbc:h2:file:./data/db/laserver;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE}
     username: ${DB_USER:laserver}
     password: ${DB_PASSWORD:}

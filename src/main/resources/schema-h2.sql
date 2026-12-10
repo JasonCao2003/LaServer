@@ -1,4 +1,4 @@
--- MySQL 8.0 schema for a new, empty database. Run once against the selected database.
+-- H2 schema for automatic initialization in MySQL compatibility mode.
 -- Based on the Python ORM, SQLite migration indexes, and direct-SQL helper tables.
 
 CREATE TABLE IF NOT EXISTS `achievement_def` (

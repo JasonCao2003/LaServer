@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MYSQL_CONTAINER="${LASERVER_MYSQL_CONTAINER:-laserver-mysql}"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LASERVER_JAR="${LASERVER_JAR:-$ROOT_DIR/build/laserver-api-0.1.0-SNAPSHOT.jar}"
 NGINX_CONTAINER="${LASERVER_NGINX_CONTAINER:-laserver-nginx}"
-MYSQL_DB="${LASERVER_MYSQL_DB:-laserver}"
-CONFIG_DIR="${LASERVER_CONFIG_DIR:-/home/jason/Projects/SKY/LaServer/data/config}"
+CONFIG_DIR="${LASERVER_CONFIG_DIR:-$ROOT_DIR/data/config}"
+H2_URL="${DB_URL:-jdbc:h2:file:./data/db/laserver;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE}"
 
 CURRENCY_COLS=(candles heart prestige season_candle season_heart season_pass_token wax prestige_wax heart_wax season_wax)
 CURRENCY_LABELS=(
@@ -20,25 +21,20 @@ CURRENCY_LABELS=(
   "季烛火 (season_wax)"
 )
 
-get_mysql_password() {
-  if [[ -n "${LASERVER_MYSQL_PASSWORD:-}" ]]; then
-    printf '%s' "$LASERVER_MYSQL_PASSWORD"
-    return
-  fi
-  docker exec "$MYSQL_CONTAINER" printenv MYSQL_ROOT_PASSWORD
-}
-
 run_sql() {
-  local pw
-  pw="$(get_mysql_password)"
-  docker exec -i "$MYSQL_CONTAINER" mysql -uroot "-p${pw}" -D "$MYSQL_DB" --batch --raw --skip-column-names 2> >(grep -v "Using a password on the command line" >&2 || true)
+  if [[ ! -f "$LASERVER_JAR" ]]; then
+    echo "未找到 LaServer JAR: $LASERVER_JAR" >&2
+    return 1
+  fi
+  (
+    cd "$ROOT_DIR"
+    java -Dloader.main=com.laserver.api.admin.H2AdminSql -cp "$LASERVER_JAR" \
+      org.springframework.boot.loader.launch.PropertiesLauncher "$H2_URL;IFEXISTS=TRUE" "${DB_USER:-laserver}"
+  )
 }
 
 sql_escape() {
-  local s="$1"
-  s="${s//\\/\\\\}"
-  s="${s//\'/\\\'}"
-  printf "'%s'" "$s"
+  printf "'%s'" "${1//\'/\'\'}"
 }
 
 load_users() {
@@ -60,13 +56,15 @@ SQL
 }
 
 select_user() {
-  mapfile -t USER_ROWS < <(load_users)
+  local rows
+  rows="$(load_users)" || return 1
   echo ""
   echo "=== 账户列表 ==="
-  if (( ${#USER_ROWS[@]} == 0 )); then
+  if [[ -z "$rows" ]]; then
     echo "（暂无账户）"
     return 1
   fi
+  mapfile -t USER_ROWS <<< "$rows"
   printf "%-4s %-36s %-22s %-6s %6s %6s %6s %6s %6s\n" "序号" "用户ID" "设备" "状态" "白蜡" "心" "红蜡" "季蜡" "季心"
   printf '%s\n' "------------------------------------------------------------------------------------------------------------"
   local i=1
@@ -132,7 +130,7 @@ ban_or_unban() {
         end_sql="NULL"
       else
         end_time=$(( now + duration ))
-        end_sql="FROM_UNIXTIME($end_time)"
+        end_sql="DATEADD(SECOND, $end_time, TIMESTAMP '1970-01-01 00:00:00')"
       fi
       uid_sql="$(sql_escape "$uid")"
       reason_sql="$(sql_escape "$reason")"
@@ -146,7 +144,7 @@ WHERE \`id\` = $uid_sql;
 INSERT INTO \`infraction\`
     (\`user_id\`, \`infraction_type\`, \`reason\`, \`severity\`, \`status\`, \`start_time\`, \`end_time\`, \`created_at\`)
 VALUES
-    ($uid_sql, 'ban', $reason_sql, 'high', 'active', FROM_UNIXTIME($now), $end_sql, NOW(6));
+    ($uid_sql, 'ban', $reason_sql, 'high', 'active', DATEADD(SECOND, $now, TIMESTAMP '1970-01-01 00:00:00'), $end_sql, NOW(6));
 SQL
       if (( days == 0 )); then
         echo "已永久封禁账号。"
@@ -220,25 +218,22 @@ unlock_all_items() {
     echo "未找到模板文件: $tpl"
     return
   fi
-  local now uid_esc total
+  local now values
   now="$(date +%s)"
-  uid_esc="${uid//\'/\\\'}"
-  total="$(jq '.unlocks | length' "$tpl")"
-  echo "正在写入 $total 项物品解锁到 unlock_item ..."
-  {
-    echo "INSERT INTO \`unlock_item\` (\`user_id\`, \`name\`, \`unlock_type\`, \`ack\`, \`created_at\`) VALUES"
-    jq -r --arg uid "$uid_esc" --argjson now "$now" '
+  values="$(jq -r --arg uid "$(sql_escape "$uid")" --argjson now "$now" '
+      def quote: "\u0027" + gsub("\u0027"; "\u0027\u0027") + "\u0027";
       .unlocks
       | map(select(.name != null and .name != ""))
-      | to_entries[]
-      | (if .key > 0 then "," else "" end)
-        + "(\x27" + $uid + "\x27, \x27" + (.value.name | gsub("\\\\"; "\\\\") | gsub("\x27"; "\\\x27"))
-        + "\x27, \x27" + ((.value.type // "spiritshop") | gsub("\\\\"; "\\\\") | gsub("\x27"; "\\\x27"))
-        + "\x27, 1, " + ((.value.created_at // $now) | tostring) + ")"
-    ' "$tpl"
+      | map("(\($uid), \(.name | quote), \((.type // "spiritshop") | quote), TRUE, \((.created_at // $now) | tonumber))")
+      | join(",\n")
+    ' "$tpl")" || return
+  [[ -n "$values" ]] || { echo "没有可解锁的物品。"; return; }
+  {
+    echo "INSERT INTO \`unlock_item\` (\`user_id\`, \`name\`, \`unlock_type\`, \`ack\`, \`created_at\`) VALUES"
+    printf '%s\n' "$values"
     echo "ON DUPLICATE KEY UPDATE \`ack\` = 1;"
   } | run_sql
-  echo "已完成全物品解锁（共 $total 项）。"
+  echo "已完成全物品解锁。"
 }
 
 unlock_game_progress() {
@@ -248,26 +243,24 @@ unlock_game_progress() {
     echo "未找到流程配置文件: $cfg"
     return
   fi
-  local now uid_esc total
+  local now uid_sql values
   now="$(date +%s)"
-  uid_esc="${uid//\'/\\\'}"
-  total="$(jq '.status_unlocks | length' "$cfg")"
-  echo "正在写入 $total 个游戏流程节点到 status_unlock ..."
-  {
-    echo "INSERT INTO \`status_unlock\` (\`user_id\`, \`name\`, \`unlock_type\`, \`ack\`, \`unlocked_at\`, \`created_at\`) VALUES"
-    jq -r --arg uid "$uid_esc" --argjson now "$now" '
+  uid_sql="$(sql_escape "$uid")"
+  values="$(jq -r --arg uid "$uid_sql" --argjson now "$now" '
+      def quote: "\u0027" + gsub("\u0027"; "\u0027\u0027") + "\u0027";
       .status_unlocks
       | map(select(.name != null and .name != ""))
-      | to_entries[]
-      | (if .key > 0 then "," else "" end)
-        + "(\x27" + $uid + "\x27, \x27" + (.value.name | gsub("\\\\"; "\\\\") | gsub("\x27"; "\\\x27"))
-        + "\x27, \x27" + ((.value.type // "level") | gsub("\\\\"; "\\\\") | gsub("\x27"; "\\\x27"))
-        + "\x27, 1, " + ((.value.unlocked_at // $now) | tostring) + ", NOW(6))"
-    ' "$cfg"
+      | map("(\($uid), \(.name | quote), \((.type // "level") | quote), TRUE, \((.unlocked_at // $now) | tonumber), NOW(6))")
+      | join(",\n")
+    ' "$cfg")" || return
+  [[ -n "$values" ]] || { echo "没有可解锁的流程节点。"; return; }
+  {
+    echo "INSERT INTO \`status_unlock\` (\`user_id\`, \`name\`, \`unlock_type\`, \`ack\`, \`unlocked_at\`, \`created_at\`) VALUES"
+    printf '%s\n' "$values"
     echo "ON DUPLICATE KEY UPDATE \`ack\` = 1;"
-    echo "DELETE FROM \`status_unlock_deleted\` WHERE \`user_id\` = '$uid_esc';"
+    echo "DELETE FROM \`status_unlock_deleted\` WHERE \`user_id\` = $uid_sql;"
   } | run_sql
-  echo "已完成游戏流程解锁（共 $total 个节点）。"
+  echo "已完成游戏流程解锁。"
 }
 
 account_menu() {
@@ -275,7 +268,7 @@ account_menu() {
   IFS=$'\t' read -r uid _ <<< "$SELECTED_ROW"
   while true; do
     local current_row
-    current_row="$(load_users | awk -F'\t' -v id="$uid" '$1 == id {print; exit}')"
+    current_row="$(load_users | awk -F'\t' -v id="$uid" '$1 == id')"
     [[ -n "$current_row" ]] && SELECTED_ROW="$current_row"
     IFS=$'\t' read -r uid dev banned ban_end auth candles heart prestige scandle sheart <<< "$SELECTED_ROW"
     local status="正常"
@@ -301,7 +294,10 @@ account_menu() {
 }
 
 fetch_recent_requests() {
-  docker logs --tail 300 "$NGINX_CONTAINER" 2>&1 \
+  command -v docker >/dev/null || return 0
+  local logs
+  logs="$(docker logs --tail 300 "$NGINX_CONTAINER" 2>&1)" || return 0
+  printf '%s\n' "$logs" \
     | awk '
       match($0, /^([0-9.]+) [^ ]+ [^ ]+ \[([^\]]+)\] "([A-Z]+) ([^" ]+) [^"]+" ([0-9]{3}) ([0-9]+) /, m) {
         printf "%s\t%s\t%s\t%s\t%s\t%s\n", m[2], m[1], m[3], m[5], m[6], m[4]
