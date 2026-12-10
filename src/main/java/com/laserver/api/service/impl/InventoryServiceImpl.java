@@ -3,7 +3,6 @@ package com.laserver.api.service.impl;
 import cn.hutool.core.util.StrUtil;
 import com.laserver.api.dto.inventory.RemoveDyeRequest;
 import com.laserver.api.exception.ApiException;
-import com.laserver.api.pojo.ItemDye;
 import com.laserver.api.pojo.User;
 import com.laserver.api.service.InventoryService;
 import com.laserver.api.service.ItemDyeService;
@@ -38,10 +37,7 @@ public class InventoryServiceImpl implements InventoryService {
             throw new ApiException(HttpStatus.UNAUTHORIZED, Map.of("status", "ERROR", "result", "error"));
         }
         if (StrUtil.isNotBlank(req.getUnlockName())) {
-            itemDyeService.lambdaUpdate()
-                    .eq(ItemDye::getUserId, user.getId())
-                    .eq(ItemDye::getUnlockName, req.getUnlockName())
-                    .remove();
+            itemDyeService.removeByKey(user.getId(), req.getUnlockName());
         }
         return Map.of("status", "OK", "result", "ok");
     }

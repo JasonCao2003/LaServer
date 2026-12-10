@@ -1,87 +1,49 @@
 package com.laserver.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.http.ResponseEntity;
+import com.laserver.api.dto.common.UserSessionRequest;
+import com.laserver.api.dto.shop.CommerceRequest;
+import com.laserver.api.dto.shop.GenericShopTrackingRequest;
+import com.laserver.api.dto.shop.PurchaseDyeRequest;
+import com.laserver.api.dto.shop.PurchaseEventBuffRequest;
+import com.laserver.api.dto.shop.PurchaseGenericShopItemRequest;
+import com.laserver.api.dto.shop.PurchaseSpiritShopItemRequest;
+import com.laserver.api.dto.shop.PurchaseUnlockRequest;
+import com.laserver.api.dto.shop.RedeemBoxRequest;
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.Map;
 
 public interface AccountShopService {
 
-    /**
-     * {@code POST /account/get_shop}
-     */
-    ResponseEntity<JsonNode> getShop(ApiRequest request);
+    Map<String, Object> getShop(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/lootboxes/get}
-     */
-    ResponseEntity<JsonNode> getLootboxes(ApiRequest request);
+    Map<String, Object> getLootboxes(UserSessionRequest req);
 
-    /**
-     * {@code POST /account/lootboxes/redeem_box}
-     */
-    ResponseEntity<JsonNode> redeemBox(ApiRequest request);
+    Map<String, Object> redeemBox(RedeemBoxRequest req);
 
-    /**
-     * {@code POST /account/get_generic_shops}
-     */
-    ResponseEntity<JsonNode> getGenericShops(ApiRequest request);
+    Map<String, Object> getGenericShops();
 
-    /**
-     * {@code POST /account/iaplist}
-     */
-    ResponseEntity<JsonNode> iapList(ApiRequest request);
+    String iapList();
 
-    /**
-     * {@code POST /account/commerce/receipt}
-     */
-    ResponseEntity<JsonNode> commerceReceipt(ApiRequest request);
+    Map<String, Object> commerceReceipt(CommerceRequest req);
 
-    /**
-     * {@code POST /account/commerce/fulfill}
-     */
-    ResponseEntity<JsonNode> commerceFulfill(ApiRequest request);
+    Map<String, Object> commerceFulfill(CommerceRequest req);
 
-    /**
-     * {@code POST /account/commerce/update}
-     */
-    ResponseEntity<JsonNode> commerceUpdate(ApiRequest request);
+    Map<String, Object> commerceUpdate(CommerceRequest req);
 
-    /**
-     * {@code POST/GET /account/commerce/product_info}
-     */
-    ResponseEntity<JsonNode> commerceProductInfo(ApiRequest request);
+    String commerceProductInfo();
 
-    /**
-     * {@code POST /account/get_spirit_shops}
-     */
-    ResponseEntity<JsonNode> getSpiritShops(ApiRequest request);
+    Map<String, Object> getSpiritShops(HttpServletRequest request);
 
-    /**
-     * {@code POST /account/purchase_spirit_shop_item}
-     */
-    ResponseEntity<JsonNode> purchaseSpiritShopItem(ApiRequest request);
+    Map<String, Object> purchaseSpiritShopItem(PurchaseSpiritShopItemRequest req);
 
-    /**
-     * {@code POST /account/purchase_event_buff}
-     */
-    ResponseEntity<JsonNode> purchaseEventBuff(ApiRequest request);
+    Map<String, Object> purchaseEventBuff(PurchaseEventBuffRequest req);
 
-    /**
-     * {@code POST /account/purchase_generic_shop_item}
-     */
-    ResponseEntity<JsonNode> purchaseGenericShopItem(ApiRequest request);
+    Map<String, Object> purchaseGenericShopItem(PurchaseGenericShopItemRequest req);
 
-    /**
-     * {@code POST /account/purchase_unlock}
-     */
-    ResponseEntity<JsonNode> purchaseUnlock(ApiRequest request);
+    Map<String, Object> purchaseUnlock(PurchaseUnlockRequest req);
 
-    /**
-     * {@code POST /account/get_generic_shop_item_tracking_info}
-     */
-    ResponseEntity<JsonNode> getGenericShopItemTrackingInfo(ApiRequest request);
+    Map<String, Object> getGenericShopItemTrackingInfo(GenericShopTrackingRequest req);
 
-    /**
-     * {@code POST /account/purchase_dye}
-     */
-    ResponseEntity<JsonNode> purchaseDye(ApiRequest request);
+    Map<String, Object> purchaseDye(PurchaseDyeRequest req);
 }

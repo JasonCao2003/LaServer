@@ -2,7 +2,11 @@ package com.laserver.api.service;
 
 import com.laserver.api.pojo.ColorDyeCurrency;
 
+import java.util.List;
+
 public interface ColorDyeCurrencyService {
+
+    List<ColorDyeCurrency> listByUserId(String userId);
 
     ColorDyeCurrency getByKey(String userId, String colorName);
 

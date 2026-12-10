@@ -7,7 +7,12 @@ import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.util.List;
+
 public interface ItemDyeMapper {
+
+    @Select("SELECT `user_id`, `unlock_name`, `upgrade_dye`, `created_at`, `updated_at` FROM `item_dye` WHERE `user_id` = #{userId}")
+    List<ItemDye> selectByUserId(@Param("userId") String userId);
 
     @Select("SELECT `user_id`, `unlock_name`, `upgrade_dye`, `created_at`, `updated_at` FROM `item_dye` WHERE `user_id` = #{userId} AND `unlock_name` = #{unlockName}")
     ItemDye selectByKey(@Param("userId") String userId, @Param("unlockName") String unlockName);

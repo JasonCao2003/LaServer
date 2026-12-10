@@ -131,19 +131,18 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
                 ConsumableDef def = consumableDefService.lambdaQuery()
                         .eq(ConsumableDef::getConsumableId, consumableId)
                         .one();
-                long cdMinutes = def != null && def.getCooldownMinutes() != null ? def.getCooldownMinutes() : 0L;
+                long cdMinutes = def != null && def.getCooldown() != null ? def.getCooldown().longValue() : 0L;
                 long newCd = cdMinutes > 0 ? now + cdMinutes * 60L : 0L;
                 item.setQuantity(qty - count);
                 item.setCooldownUntil(newCd);
                 item.setUpdatedAt(LocalDateTime.now());
                 userConsumableService.updateById(item);
 
-                if (def != null && StrUtil.isNotBlank(def.getBuffId())) {
-                    long durationMin = def.getDurationMinutes() != null && def.getDurationMinutes() > 0
-                            ? def.getDurationMinutes() : 10L;
+                if (def != null && def.getBuffId() != null && def.getBuffId() > 0L) {
+                    long durationMin = 10L;
                     UserBuff buff = new UserBuff();
                     buff.setUserId(user.getId());
-                    buff.setBuffId(def.getBuffId());
+                    buff.setBuffId(String.valueOf(def.getBuffId()));
                     buff.setBuffType("consumable");
                     buff.setValue(1.0);
                     buff.setDuration(durationMin * 60L);
@@ -470,9 +469,7 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
             putUnlockIfNamed(merged, item);
         }
 
-        Map<String, String> dyeMap = itemDyeService.lambdaQuery()
-                .eq(ItemDye::getUserId, user.getId())
-                .list()
+        Map<String, String> dyeMap = itemDyeService.listByUserId(user.getId())
                 .stream()
                 .filter(d -> StrUtil.isNotBlank(d.getUnlockName()) && StrUtil.isNotBlank(d.getUpgradeDye()))
                 .collect(Collectors.toMap(ItemDye::getUnlockName, ItemDye::getUpgradeDye, (a, b) -> b));
@@ -710,12 +707,13 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid request body");
         }
         User user = requireStrictSession(req);
+        long levelVal = parseLong(req.getLevel(), 0L);
         List<LevelPickup> pickups = levelPickupService.lambdaQuery()
                 .eq(LevelPickup::getUserId, user.getId())
-                .eq(LevelPickup::getLevel, req.getLevel())
+                .eq(LevelPickup::getLevel, levelVal)
                 .list();
         if (pickups.isEmpty()) {
-            pickups = seedDefaultLevelPickups(user.getId(), req.getLevel());
+            pickups = seedDefaultLevelPickups(user.getId(), levelVal);
         }
 
         Map<String, Map<String, Object>> emittersMap = new LinkedHashMap<>();
@@ -911,12 +909,13 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
         Map<String, Object> map = new LinkedHashMap<>();
         map.put("id", def.getConsumableId());
         map.put("name", def.getName());
-        map.put("description", def.getDescription());
         map.put("buff_id", def.getBuffId());
-        map.put("duration_minutes", def.getDurationMinutes());
-        map.put("cooldown_minutes", def.getCooldownMinutes());
-        map.put("icon_url", def.getIconUrl());
-        map.put("max_stack", def.getMaxStack());
+        map.put("cooldown", def.getCooldown());
+        map.put("icon", def.getIcon());
+        map.put("event", def.getEvent());
+        map.put("is_toy", def.getIsToy());
+        map.put("type", def.getType());
+        map.put("param", def.getParam());
         return map;
     }
 
@@ -1107,7 +1106,6 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
         return part;
     }
 
-    @SuppressWarnings("unchecked")
     private void applyOutfitPatch(UserOutfit o, Map<String, Object> data) {
         if (data.get("body") instanceof Map<?, ?> m) {
             o.setBodyTex(parseLong(m.get("tex"), 0L));
@@ -1189,7 +1187,7 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
         }
     }
 
-    private List<LevelPickup> seedDefaultLevelPickups(String userId, String level) {
+    private List<LevelPickup> seedDefaultLevelPickups(String userId, long level) {
         List<LevelPickup> list = List.of(
                 createPickup(userId, level, "CandlespaceBlizz", "social_blizz_sm", "social_blizzard", 1000L, 6L, 1439L),
                 createPickup(userId, level, "CandlespaceBlizz", "social_blizz_lg", "social_blizzard", 1000L, 4L, 1439L),
@@ -1205,7 +1203,7 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
         return list;
     }
 
-    private LevelPickup createPickup(String userId, String level, String emitterName, String eventName,
+    private LevelPickup createPickup(String userId, long level, String emitterName, String eventName,
                                      String poolName, long poolAmount, long emitInterval, long activeDuration) {
         LevelPickup p = new LevelPickup();
         p.setUserId(userId);
