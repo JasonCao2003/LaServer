@@ -1,6 +1,7 @@
 package com.laserver.api.pojo;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -22,6 +23,7 @@ public class UserCurrency {
     private Long prestigeWax;
     private Long seasonCandle;
     private Long seasonWax;
+    @TableField("`season_wax_14`")
     private Long seasonWax14;
     private Long seasonHeart;
     private Long seasonPassToken;

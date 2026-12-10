@@ -17,7 +17,7 @@ import com.laserver.api.dto.inventory.UnlockAckRequest;
 import com.laserver.api.dto.inventory.WingBuffDepositRequest;
 import com.laserver.api.dto.inventory.WingBuffNamesRequest;
 import com.laserver.api.exception.ApiException;
-import com.laserver.api.mapper.ForgeRateConverter;
+import com.laserver.api.converter.ForgeRateConverter;
 import com.laserver.api.pojo.Collectible;
 import com.laserver.api.pojo.ConsumableDef;
 import com.laserver.api.pojo.ForgeRate;

@@ -145,9 +145,11 @@ public class AccountRoomServiceImpl implements AccountRoomService {
         }
 
         JSONObject roomCfg = configFileReader.readJsonObject("room_config.json");
-        if (roomCfg != null && roomCfg.getBool("single_shared_room", false)) {
-            String host = StrUtil.blankToDefault(roomCfg.getStr("ip_host"), "127.0.0.1");
-            int port = roomCfg.getInt("realtime_port", 42336);
+        boolean singleShared = roomCfg == null || roomCfg.getBool("single_shared_room", true);
+        if (singleShared) {
+            String cfgHost = roomCfg != null ? roomCfg.getStr("ip_host") : null;
+            String host = StrUtil.isNotBlank(cfgHost) ? cfgHost.trim() : detectLanIp();
+            int port = roomCfg != null ? roomCfg.getInt("realtime_port", 25565) : 25565;
             String uri = host + ":" + port;
             return roomResponse(uri, System.currentTimeMillis() / 1000L, genSig(uri, "signature"), genSig(uri, "sig"), false, 0L);
         }
@@ -184,7 +186,9 @@ public class AccountRoomServiceImpl implements AccountRoomService {
                 .last("LIMIT 1")
                 .one();
         if (room == null || StrUtil.isBlank(room.getServerUri())) {
-            return Map.of();
+            String fallbackUri = detectLanIp() + ":25565";
+            return roomResponse(fallbackUri, System.currentTimeMillis() / 1000L,
+                    genSig(fallbackUri, "signature"), genSig(fallbackUri, "sig"), false, 0L);
         }
 
         room.setCurrentPlayers((room.getCurrentPlayers() != null ? room.getCurrentPlayers() : 0L) + 1L);
@@ -248,5 +252,18 @@ public class AccountRoomServiceImpl implements AccountRoomService {
 
     private String genSig(String uri, String salt) {
         return SecureUtil.sha256(uri + ":" + salt).substring(0, 32);
+    }
+
+    private String detectLanIp() {
+        try (java.net.DatagramSocket socket = new java.net.DatagramSocket()) {
+            socket.connect(java.net.InetAddress.getByName("8.8.8.8"), 80);
+            String ip = socket.getLocalAddress().getHostAddress();
+            if (StrUtil.isNotBlank(ip) && !"0.0.0.0".equals(ip)) {
+                return ip;
+            }
+        } catch (Exception ignored) {
+            // fallback to localhost
+        }
+        return "127.0.0.1";
     }
 }

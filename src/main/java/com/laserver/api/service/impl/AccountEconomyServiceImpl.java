@@ -6,7 +6,7 @@ import com.laserver.api.dto.economy.BuyCandleWaxRequest;
 import com.laserver.api.dto.economy.ForgeRateVo;
 import com.laserver.api.dto.economy.RedeemRewardRequest;
 import com.laserver.api.exception.ApiException;
-import com.laserver.api.mapper.ForgeRateConverter;
+import com.laserver.api.converter.ForgeRateConverter;
 import com.laserver.api.pojo.ForgeRate;
 import com.laserver.api.pojo.User;
 import com.laserver.api.pojo.UserCurrency;

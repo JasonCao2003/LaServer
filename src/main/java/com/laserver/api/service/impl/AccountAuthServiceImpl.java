@@ -12,7 +12,7 @@ import com.laserver.api.dto.auth.AccountLoginRequest;
 import com.laserver.api.dto.auth.AuthCreateRequest;
 import com.laserver.api.dto.auth.AuthInfoVo;
 import com.laserver.api.exception.ApiException;
-import com.laserver.api.mapper.AccountAuthMapper;
+import com.laserver.api.converter.AccountAuthMapper;
 import com.laserver.api.pojo.User;
 import com.laserver.api.service.AccountAuthService;
 import com.laserver.api.service.UserCurrencyService;
@@ -104,7 +104,7 @@ public class AccountAuthServiceImpl implements AccountAuthService {
         boolean autoAuthorized = shouldAutoAuthorize(createdAt);
         String userId = IdUtil.randomUUID();
         String deviceIdentifier = IdUtil.randomUUID();
-        String session = autoAuthorized ? IdUtil.fastSimpleUUID() : "UNAUTH_" + IdUtil.fastSimpleUUID();
+        String session = autoAuthorized ? IdUtil.fastSimpleUUID() : "UNAUTH_" + IdUtil.fastSimpleUUID().substring(0, 25);
         String recoveryToken = DigestUtil.sha256Hex(IdUtil.randomUUID());
         String deviceName = StrUtil.blankToDefault(req.getDeviceName(), "Unknown Device");
 

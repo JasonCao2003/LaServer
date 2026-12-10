@@ -7,6 +7,7 @@ import com.laserver.api.dto.common.UserSessionRequest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -44,10 +45,10 @@ public class SocialFeedActionRequest extends UserSessionRequest {
         if (StrUtil.isNotBlank(id)) {
             return id.trim();
         }
-        for (List<String> list : List.of(
-                socialFeedIds != null ? socialFeedIds : List.of(),
-                feedIds != null ? feedIds : List.of(),
-                ids != null ? ids : List.of())) {
+        for (List<String> list : Arrays.asList(socialFeedIds, feedIds, ids)) {
+            if (list == null) {
+                continue;
+            }
             for (String s : list) {
                 if (StrUtil.isNotBlank(s)) {
                     return s.trim();

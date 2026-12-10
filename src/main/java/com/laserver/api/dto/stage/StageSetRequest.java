@@ -5,6 +5,7 @@ import com.laserver.api.dto.common.UserSessionRequest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -33,15 +34,9 @@ public class StageSetRequest extends UserSessionRequest {
         if (props instanceof Map<?, ?> m && m.get("items") instanceof List<?> nested) {
             return (List<Map<String, Object>>) nested;
         }
-        for (List<Map<String, Object>> candidate : List.of(
-                prop != null ? prop : List.of(),
-                items != null ? items : List.of(),
-                placements != null ? placements : List.of(),
-                stageProps != null ? stageProps : List.of(),
-                propsList != null ? propsList : List.of(),
-                objects != null ? objects : List.of(),
-                propsData != null ? propsData : List.of())) {
-            if (!candidate.isEmpty()) {
+        for (List<Map<String, Object>> candidate : Arrays.asList(
+                prop, items, placements, stageProps, propsList, objects, propsData)) {
+            if (candidate != null && !candidate.isEmpty()) {
                 return candidate;
             }
         }

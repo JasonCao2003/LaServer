@@ -563,7 +563,7 @@ public class AccountMessageServiceImpl implements AccountMessageService {
     }
 
     private void invalidateSession(User user) {
-        user.setSession(IdUtil.fastUUID());
+        user.setSession(IdUtil.fastSimpleUUID());
         userService.updateById(user);
     }
 

@@ -57,7 +57,7 @@ public class TrustServiceImpl implements TrustService {
         user.setId(userId);
         user.setDevice("Unknown Device");
         user.setDeviceIdentifier(IdUtil.fastSimpleUUID());
-        user.setSession(autoAuthorized ? IdUtil.fastSimpleUUID() : "UNAUTH_" + IdUtil.fastSimpleUUID());
+        user.setSession(autoAuthorized ? IdUtil.fastSimpleUUID() : "UNAUTH_" + IdUtil.fastSimpleUUID().substring(0, 25));
         user.setRecoveryToken(IdUtil.fastSimpleUUID() + IdUtil.fastSimpleUUID());
         user.setPlatform("");
         user.setIpAddress(StrUtil.blankToDefault(remoteIp, "0.0.0.0"));

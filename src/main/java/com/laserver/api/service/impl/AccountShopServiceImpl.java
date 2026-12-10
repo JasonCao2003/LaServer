@@ -15,7 +15,7 @@ import com.laserver.api.dto.shop.PurchaseUnlockRequest;
 import com.laserver.api.dto.shop.RedeemBoxRequest;
 import com.laserver.api.dto.shop.ShopItemVo;
 import com.laserver.api.exception.ApiException;
-import com.laserver.api.mapper.ShopItemConverter;
+import com.laserver.api.converter.ShopItemConverter;
 import com.laserver.api.pojo.ColorDyeCurrency;
 import com.laserver.api.pojo.ConsumableDef;
 import com.laserver.api.pojo.ItemDye;
@@ -282,7 +282,22 @@ public class AccountShopServiceImpl implements AccountShopService {
 
     @Override
     public Map<String, Object> getSpiritShops(HttpServletRequest request) {
-        List<Map<String, Object>> nodes = loadJsonArrayField("spirit_shops.json", "spirit_shops");
+        cn.hutool.json.JSONObject lib = loadSpiritShopLibrary();
+        List<Map<String, Object>> nodes;
+        long version = 0L;
+        if (lib != null && lib.getJSONArray("spirit_shops") != null) {
+            cn.hutool.json.JSONArray arr = lib.getJSONArray("spirit_shops");
+            nodes = new ArrayList<>(arr.size());
+            for (int i = 0; i < arr.size(); i++) {
+                cn.hutool.json.JSONObject item = arr.getJSONObject(i);
+                if (item != null) {
+                    nodes.add(item);
+                }
+            }
+            version = lib.getLong("spirit_shops_version", 0L);
+        } else {
+            nodes = loadJsonArrayField("spirit_shops.json", "spirit_shops");
+        }
         int[] ver = LegacyClientCompat.parseUaVersion(request.getHeader("User-Agent"));
         int maxNodes = resolveSpiritTreeLimit(ver);
         if (maxNodes > 0 && nodes.size() > maxNodes) {
@@ -291,6 +306,7 @@ public class AccountShopServiceImpl implements AccountShopService {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("spirit_shops", nodes);
         body.put("spirit_shops_total_count", nodes.size());
+        body.put("spirit_shops_version", version);
         return body;
     }
 
@@ -907,13 +923,70 @@ public class AccountShopServiceImpl implements AccountShopService {
         return 120;
     }
 
+    private cn.hutool.json.JSONObject loadSpiritShopLibrary() {
+        java.io.File staticFile = new java.io.File("/app/static_responses/account__get_spirit_shops.json");
+        if (!staticFile.isFile()) {
+            java.io.File cfg = configFileReader.resolveFile("spirit_shops.json");
+            if (cfg != null && cfg.getParentFile() != null && cfg.getParentFile().getParentFile() != null) {
+                staticFile = new java.io.File(cfg.getParentFile().getParentFile(),
+                        "resources/static_responses/account__get_spirit_shops.json");
+            }
+        }
+        if (staticFile.isFile()) {
+            try {
+                return cn.hutool.json.JSONUtil.readJSONObject(staticFile, java.nio.charset.StandardCharsets.UTF_8);
+            } catch (Exception ex) {
+                log.warn("读取静态先祖兑换树失败: {}", ex.getMessage());
+            }
+        }
+        return null;
+    }
+
     private List<Map<String, Object>> limitSpiritTreeByAncestor(List<Map<String, Object>> nodes, int maxNodes) {
-        List<Map<String, Object>> out = new ArrayList<>(Math.min(nodes.size(), maxNodes));
+        Map<Long, Map<String, Object>> byId = new LinkedHashMap<>();
+        List<Long> rootOrder = new ArrayList<>();
         for (Map<String, Object> n : nodes) {
-            if (out.size() >= maxNodes && parseLong(n.get("dep"), 0L) == 0L) {
+            long id = parseLong(n.get("id"), 0L);
+            if (id != 0L) {
+                byId.put(id, n);
+            }
+            if (parseLong(n.get("dep"), 0L) == 0L && id != 0L) {
+                rootOrder.add(id);
+            }
+        }
+        Map<Long, List<Map<String, Object>>> trees = new LinkedHashMap<>();
+        for (Long rid : rootOrder) {
+            trees.put(rid, new ArrayList<>());
+        }
+        for (Map<String, Object> n : nodes) {
+            long curId = parseLong(n.get("id"), 0L);
+            long rootId = 0L;
+            int guard = 0;
+            Map<String, Object> cur = n;
+            while (cur != null && guard++ < 64) {
+                long dep = parseLong(cur.get("dep"), 0L);
+                if (dep == 0L) {
+                    rootId = parseLong(cur.get("id"), 0L);
+                    break;
+                }
+                cur = byId.get(dep);
+            }
+            if (rootId != 0L && trees.containsKey(rootId)) {
+                trees.get(rootId).add(n);
+            } else if (curId != 0L && trees.containsKey(curId)) {
+                trees.get(curId).add(n);
+            }
+        }
+        List<Map<String, Object>> out = new ArrayList<>(maxNodes);
+        for (Long rid : rootOrder) {
+            List<Map<String, Object>> tree = trees.get(rid);
+            if (tree == null || tree.isEmpty()) {
+                continue;
+            }
+            if (!out.isEmpty() && out.size() + tree.size() > maxNodes) {
                 break;
             }
-            out.add(n);
+            out.addAll(tree);
         }
         return out;
     }
