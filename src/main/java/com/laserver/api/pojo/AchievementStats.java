@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`achievement_stats`")
 public class AchievementStats {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String statType;

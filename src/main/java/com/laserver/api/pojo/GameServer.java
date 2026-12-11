@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`game_server`")
 public class GameServer {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String serverUri;
     private String region;

@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`player_quest`")
 public class PlayerQuest {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String questName;

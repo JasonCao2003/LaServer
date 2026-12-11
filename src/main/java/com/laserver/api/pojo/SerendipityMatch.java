@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`serendipity_match`")
 public class SerendipityMatch {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String matchedUserId;

@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`event_currency_def`")
 public class EventCurrencyDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String currencyId;
     private String eventName;

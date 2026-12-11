@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`level_pickup`")
 public class LevelPickup {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private Long level;

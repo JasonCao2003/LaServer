@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`shop_item`")
 public class ShopItem {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private Long unlockid;

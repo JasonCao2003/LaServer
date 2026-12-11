@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`video_definition`")
 public class VideoDefinition {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private Long duration;

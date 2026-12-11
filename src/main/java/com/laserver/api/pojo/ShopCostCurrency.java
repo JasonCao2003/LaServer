@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`shop_cost_currency`")
 public class ShopCostCurrency {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private Long shopId;
     private Long cost;

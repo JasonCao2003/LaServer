@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`stage`")
 public class Stage {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String stageId;
     private String levelId;

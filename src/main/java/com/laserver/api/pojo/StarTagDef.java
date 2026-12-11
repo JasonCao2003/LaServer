@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`star_tag_def`")
 public class StarTagDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private String sku;

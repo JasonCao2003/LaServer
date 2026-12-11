@@ -1022,3 +1022,11 @@ CREATE TABLE IF NOT EXISTS `social_feed_like` (
     CONSTRAINT `social_feed_like__fk_social_feed_like_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`),
     CONSTRAINT `social_feed_like__fk_social_feed_like_2` FOREIGN KEY (`social_feed_id`) REFERENCES `social_feed_post` (`social_feed_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
+
+-- Restore the missing side of previously established friendships.
+INSERT INTO friendship (user_id, friend_id, status, created_at, updated_at)
+SELECT f.friend_id, f.user_id, 'active', f.created_at, f.updated_at
+FROM friendship f
+WHERE f.status = 'active' AND NOT EXISTS (
+    SELECT 1 FROM friendship r WHERE r.user_id = f.friend_id AND r.friend_id = f.user_id
+);

@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`version`")
 public class Version {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private Long version;
 }

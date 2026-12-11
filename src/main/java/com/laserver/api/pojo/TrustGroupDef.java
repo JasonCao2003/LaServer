@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`trust_group_def`")
 public class TrustGroupDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String groupId;
     private String groupName;

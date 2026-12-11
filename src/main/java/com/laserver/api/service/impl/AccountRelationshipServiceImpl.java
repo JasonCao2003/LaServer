@@ -472,15 +472,9 @@ public class AccountRelationshipServiceImpl implements AccountRelationshipServic
             }
         }
 
-        int consumed = pageOffset + friends.size();
-        int pageNext = consumed < total ? consumed : -1;
-        int pagePrev = pageOffset > 0 ? Math.max(0, pageOffset - pageMax) : -1;
-
-        Map<String, Object> wrapper = new LinkedHashMap<>();
-        wrapper.put("friends", friends);
-        wrapper.put("page_next", pageNext);
-        wrapper.put("page_prev", pagePrev);
-        return Map.of("set_friends", wrapper);
+        return Map.of("set_friends", friends, "set_friend_count", friends.size(),
+                "result", "success", "user_id", user.getId(), "total_friends", total,
+                "page_max", pageMax, "page_offset", pageOffset, "timestamp", System.currentTimeMillis());
     }
 
     @Override

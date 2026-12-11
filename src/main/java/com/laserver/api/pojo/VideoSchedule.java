@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`video_schedule`")
 public class VideoSchedule {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String channel;
     private String event;

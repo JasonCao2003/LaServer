@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`social_feed_like`")
 public class SocialFeedLike {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String socialFeedId;

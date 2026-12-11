@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`collectible`")
 public class Collectible {
 
-    @TableId(value = "`row_id`", type = IdType.AUTO)
+    @TableId(value = "row_id", type = IdType.AUTO)
     private Long rowId;
     private String id;
     private String userId;

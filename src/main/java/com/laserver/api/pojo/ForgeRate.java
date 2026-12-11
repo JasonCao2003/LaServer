@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`forge_rate`")
 public class ForgeRate {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String sourceType;

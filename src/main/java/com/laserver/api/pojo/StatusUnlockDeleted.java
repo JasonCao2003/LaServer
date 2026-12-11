@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`status_unlock_deleted`")
 public class StatusUnlockDeleted {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String name;

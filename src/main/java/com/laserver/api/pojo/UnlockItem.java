@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`unlock_item`")
 public class UnlockItem {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String name;

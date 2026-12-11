@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`trust_activity_def`")
 public class TrustActivityDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String activityId;
     private String activityName;

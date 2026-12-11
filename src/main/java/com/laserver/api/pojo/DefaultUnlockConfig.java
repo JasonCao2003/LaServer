@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`default_unlock_config`")
 public class DefaultUnlockConfig {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private String unlockType;

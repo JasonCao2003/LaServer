@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{admin/layout :: head('账户管理')}"></head>
+<body><header th:replace="~{admin/layout :: nav}"></header><main><h1>账户管理</h1>
+<form th:action="@{/admin}"><label>账号 ID 或设备名称<input name="q" type="search" th:value="${q}"></label><button>查询</button></form>
+<div class="table"><table><thead><tr><th>账号 ID</th><th>设备</th><th>状态</th><th>白蜡</th><th>爱心</th><th>红蜡</th><th>季蜡</th><th>季心</th></tr></thead>
+<tbody><tr th:each="a : ${accounts}"><td><a th:href="@{/admin/accounts/{id}(id=${a.id})}" th:text="${a.id}"></a></td><td th:text="${a.device_name}"></td>
+<td th:text="${a.is_banned == 1 ? '封禁' : '正常'}"></td><td th:each="col : ${ {'candles','heart','prestige','season_candle','season_heart'} }" th:text="${a[col]}"></td></tr>
+<tr th:if="${accounts.isEmpty()}"><td colspan="8">没有匹配的账号</td></tr></tbody></table></div></main></body></html>

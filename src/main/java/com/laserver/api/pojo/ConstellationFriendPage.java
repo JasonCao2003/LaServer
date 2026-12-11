@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`constellation_friend_page`")
 public class ConstellationFriendPage {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private Long pageIndex;

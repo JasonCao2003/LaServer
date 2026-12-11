@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{admin/layout :: head('请求监控')}"></head>
+<body><header th:replace="~{admin/layout :: nav}"></header><main><h1>请求监控</h1><p>最近 10 条请求，每 2 秒刷新</p>
+<div class="table"><table><thead><tr><th>时间</th><th>来源 IP</th><th>方法</th><th>路径</th><th>状态码</th><th>响应字节</th></tr></thead>
+<tbody th:fragment="rows"><tr th:each="r : ${entries}"><td th:text="${r.time}"></td><td th:text="${r.ip}"></td><td th:text="${r.method}"></td>
+<td th:text="${r.path}"></td><td th:text="${r.status}"></td><td th:text="${r.bytes}"></td></tr>
+<tr th:if="${entries.isEmpty()}"><td colspan="6">暂无请求</td></tr></tbody></table></div></main>
+<script>async function refreshRequests() {
+    try {
+        const response = await fetch(location.pathname + '?rows=true');
+        if (response.ok) {
+            const table = document.createElement('table');
+            table.innerHTML = await response.text();
+            if (table.tBodies.length) document.querySelector('tbody').replaceWith(table.tBodies[0]);
+        }
+    } catch (error) {
+        console.debug('请求监控刷新失败', error);
+    } finally {
+        setTimeout(refreshRequests, 2000);
+    }
+}
+setTimeout(refreshRequests, 2000);</script></body></html>

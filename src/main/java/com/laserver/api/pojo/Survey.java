@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`survey`")
 public class Survey {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String title;
     private String description;

@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`free_gift`")
 public class FreeGift {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String senderId;
     private String receiverId;

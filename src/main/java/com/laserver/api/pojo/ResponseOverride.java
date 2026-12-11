@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`response_override`")
 public class ResponseOverride {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String path;

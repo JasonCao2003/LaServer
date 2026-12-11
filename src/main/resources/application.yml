@@ -1,4 +1,5 @@
 server:
+  forward-headers-strategy: none
   port: ${SERVER_PORT:8443}
   ssl:
     enabled: ${LASERVER_SSL_ENABLED:true}

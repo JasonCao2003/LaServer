@@ -9,7 +9,7 @@ import lombok.Data;
 @TableName("`user_initialization`")
 public class UserInitialization {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private Boolean isInitialized;

@@ -2,8 +2,12 @@
 
 - **服务器地址**：`https://192.168.1.99:8443`（默认端口亦支持 `443`）
 - **实机测试设备**：`24129PN74C`（小米 15 / Android / 客户端版本 `Sky-Live 0.13.4.170388`）
-- **接口总计**：190 个接口方法（实机已触发通过：53 个）
-- **标记说明**：`✅` 表示已在实机联机过程中真实请求并返回 `HTTP 200`；`⬜` 表示本次实机流程尚未触发该接口（均已通过编译与静态/单元测试）。
+- **接口总计**：190 个接口方法（累计实机 HTTP 200：56 个，尚无实机成功记录：134 个）
+- **标记说明**：`✅` 表示已在实机联机过程中真实请求并返回 `HTTP 200`；`⬜` 表示尚无实机 HTTP 200 记录。
+
+2026-12-11 核对：本次访问日志覆盖 51 个返回 HTTP 200 的游戏接口方法，其中 48 个已有记录，新增购买烛火（buy_candle_wax）、赠送蜡烛（give_candle）和设置好友昵称（set_friend_name）。同一方法的路由别名合并计数。好友修复后的双端界面显示仍待实机确认。
+
+**17:26 实机复核**：持久化访问日志截至 17:11:02，可核对累计统计中的 51 个接口方法。随后在面板最近请求中，17:26:40 来自局域网客户端的 `POST /account/set_achievement_stats` 返回 HTTP 200，该接口此前已打勾。本轮新增 0 个，累计仍为 56 个。17:25 的版本查询来自开服电脑。LaRoom 的进图记录单独用于验证 UDP 联机，好友树解锁后的双端显示与聊天正文仍待确认。
 
 ## AccountAchievementController（账号成就）
 > 成就列表、成就定义与成就统计接口
@@ -59,7 +63,7 @@
 | `POST /account/get_currency_defs` | 无 | `currency_defs` | 获取货币定义（旧版兼容） | ⬜ |
 | `POST /account/get_event_currency` | 无 | `event_currency` | 获取活动货币（旧版兼容） | ⬜ |
 | `POST /account/ack_forge_rate_reset` | 无 | `result`, `update_forge_rates` | 确认锻造率重置 | ✅ |
-| `POST /account/buy_candle_wax` | `user`, `user_id`, `session`, `cost`, `count`, `forge_currency` 等 8 项 | `result`, `currency`, `update_forge_rates`, `code`, `source_type`, `current` 等 17 项 | 锻造蜡烛 / 熔炼烛火 | ⬜ |
+| `POST /account/buy_candle_wax` | `user`, `user_id`, `session`, `cost`, `count`, `forge_currency` 等 8 项 | `result`, `currency`, `update_forge_rates`, `code`, `source_type`, `current` 等 17 项 | 锻造蜡烛 / 熔炼烛火 | ✅ |
 
 ## AccountGeonoteController（账号留言（Geonote））
 > 神龛/任务点留言与 Bug 反馈留言接口
@@ -115,7 +119,7 @@
 | `POST /account/get_pending_messages` | `user`, `session`, `wait` | `type`, `sender_id`, `msg_id`, `msg`, `ch`, `timestamp` | 获取待收消息（支持长轮询） | ✅ |
 | `POST /account/chat/send` | `user`, `session`, `msg`, `chat_msg`, `message`, `ch` 等 12 项 | `result`, `type`, `sender_id`, `msg_id`, `ch`, `timestamp` | 发送聊天消息或GM指令 | ⬜ |
 | `POST /account/send`<br>`POST /account/send_message` | `user`, `session`, `msg`, `chat_msg`, `message`, `ch` 等 12 项 | `result`, `timestamp`, `type`, `sender_id`, `msg_id`, `ch` 等 8 项 | 发送消息或好友赠礼 | ⬜ |
-| `POST /account/give_candle` | `user`, `session`, `recv_user`, `receiver`, `to`, `ability_id` 等 9 项 | `result`, `applied`, `target_player`, `xp_delta`, `xp`, `tier` 等 14 项 | 送蜡烛（加好友/解锁好友树节点） | ⬜ |
+| `POST /account/give_candle` | `user`, `session`, `recv_user`, `receiver`, `to`, `ability_id` 等 9 项 | `result`, `applied`, `target_player`, `xp_delta`, `xp`, `tier` 等 14 项 | 送蜡烛（加好友/解锁好友树节点） | ✅ |
 | `POST /account/claim_message_gift`<br>`POST /account/claim_message_gifts` | `user`, `session`, `from_id`, `gift_id`, `gift_ids`, `messages` 等 7 项 | `result`, `currency`, `set_recvd_messages`, `set_app_badge_number`, `get_buffs`, `get_buffs_sign` 等 35 项 | 领取好友赠礼 | ⬜ |
 
 ## AccountProfileController（账号资料与存档）
@@ -153,7 +157,7 @@
 | 请求 | 传入参数 | 返回参数 | 功能 | 实机测试 |
 | --- | --- | --- | --- | :---: |
 | `POST /account/get_blocked_friends` | `user`, `session`, `page_max`, `page_offset`, `players`, `max` 等 7 项 | `blocked`, `local_blocked`, `friends`, `page_next`, `page_prev`, `set_blocked_friends` | 获取黑名单好友列表 | ⬜ |
-| `POST /account/set_friend_name` | `user`, `session`, `friend`, `name` | `result`, `update_friends` | 设置好友备注名 | ⬜ |
+| `POST /account/set_friend_name` | `user`, `session`, `friend`, `name` | `result`, `update_friends` | 设置好友备注名 | ✅ |
 | `POST /account/set_friend_block` | `user`, `session`, `friend`, `blocked` | `result`, `abilities`, `created_at`, `friend_id`, `hints`, `last_seen_outfit` 等 13 项 | 屏蔽或解除屏蔽好友 | ⬜ |
 | `POST /account/get_external_friends` | `user`, `session`, `max_count` | `external_account_id`, `platform`, `nickname`, `is_connected`, `avatar`, `connected_at` 等 8 项 | 获取外部平台好友 | ✅ |
 | `POST /account/serendipity/get` | `user`, `session`, `max_count` | `match_id`, `matched_user_id`, `matched_user_nickname`, `match_type`, `match_score`, `matched_at` 等 8 项 | 获取缘分匹配列表 | ✅ |
@@ -161,7 +165,7 @@
 | `POST /account/get_invites` | `user`, `user_id`, `session` | `inviter_user_id`, `token_id`, `nickname`, `friend_id`, `created`, `invites` | 获取好友邀请列表 | ✅ |
 | `POST /account/get_online_friends` | `user`, `user_id`, `session` | `online_friends`, `refresh_online_friends`, `total_online`, `total_friends` | 获取在线好友列表 | ✅ |
 | `POST/OPTIONS /account/get_friend_statues` | `user`, `session`, `page_max`, `page_offset`, `players`, `max` 等 7 项 | `name`, `page_index`, `friends`, `set_friend_statues`, `constellation_friend_pages` | 获取好友状态与星座分页 | ✅ |
-| `POST /account/get_friends` | `user`, `session`, `page_max`, `page_offset`, `players`, `max` 等 7 项 | `friends`, `page_next`, `page_prev`, `set_friends` | 获取好友列表 | ✅ |
+| `POST /account/get_friends` | `user`, `session`, `page_max`, `page_offset`, `players`, `max` 等 7 项 | `set_friends`（数组）、`set_friend_count`、`result`、`user_id`、`total_friends`、`page_max`、`page_offset`、`timestamp` | 获取好友列表 | ✅ |
 | `POST /account/trust/get_trust_tier_defs` | 无 | `get_trust_tier_defs` | 获取信任等级定义 | ⬜ |
 | `POST /account/trust/get_trust_group_defs` | `user`, `user_id`, `session` | `group_id`, `group_name`, `description`, `min_trust_level`, `max_members`, `current_members` 等 10 项 | 获取信任群组定义 | ⬜ |
 | `POST /account/trust/get_trust_activity_defs` | `user`, `user_id`, `session` | `activity_id`, `activity_name`, `description`, `activity_type`, `required_level`, `reward_points` 等 7 项 | 获取信任活动定义 | ⬜ |

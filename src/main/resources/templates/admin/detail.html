@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{admin/layout :: head('账户详情')}"></head>
+<body><header th:replace="~{admin/layout :: nav}"></header><main><a th:href="@{/admin}">返回账户列表</a><h1>账户详情</h1>
+<p th:if="${notice}" class="notice" role="status" th:text="${notice}"></p><p th:unless="${account}">账号不存在</p>
+<div th:if="${account}" id="account" th:attr="data-id=${account.id}"><code th:text="${account.id}"></code> · <span th:text="${account.device_name}"></span>
+<section><h2>货币余额</h2><form method="post"><input th:replace="~{admin/layout :: token}"><input type="hidden" name="action" value="currency">
+<label>货币及当前余额<select name="currency"><option th:each="c : ${currencies}" th:value="${c.column}" th:text="|${c.label} · ${account[c.column]}|"></option></select></label>
+<label>新余额<input name="value" type="number" min="0" step="1" required></label><button>保存余额</button></form></section>
+<section><h2 th:text="|账户状态 · ${account.is_banned == 1 ? '封禁' : '正常'}|"></h2><div class="actions">
+<form method="post"><input th:replace="~{admin/layout :: token}"><input type="hidden" name="action" value="ban">
+<label>封禁天数（0 为永久）<input type="number" name="days" value="0" min="0" max="365000" required></label>
+<label>原因<input name="reason" placeholder="管理员封禁"></label><button class="danger">封禁账号</button></form>
+<form method="post" th:if="${account.is_banned == 1}"><input th:replace="~{admin/layout :: token}"><button name="action" value="unban">解封账号</button></form></div></section>
+<section><h2>解锁</h2><form method="post"><input th:replace="~{admin/layout :: token}"><button name="action" value="items">解锁全物品</button>
+<button name="action" value="progress">解锁游戏流程</button></form></section>
+<section><h2>好友树</h2><p th:if="${friends.isEmpty()}">暂无可解锁的双向好友</p>
+<form method="post" th:unless="${friends.isEmpty()}"><input th:replace="~{admin/layout :: token}"><label>选择好友<select name="friend" required>
+<option th:each="f : ${friends}" th:value="${f.friend_id}" th:text="|${f.label} · ${f.friend_id}|"></option></select></label>
+<button name="action" value="friendTree">双向解锁好友树</button></form></section></div></main>
+<script>document.addEventListener('submit',event=>{
+ const form=event.target, fields=form.elements;
+ let change=event.submitter.textContent;
+ if(fields.friend) change+='：'+fields.friend.selectedOptions[0].text;
+ if(fields.currency) change+='：'+fields.currency.selectedOptions[0].text+' → '+fields.value.value;
+ if(fields.days) change+='：'+(fields.days.value==='0'?'永久':fields.days.value+' 天')+'，'+(fields.reason.value||'管理员封禁');
+ if(!confirm('账号 '+document.querySelector('#account').dataset.id+'\n'+change+'？')) event.preventDefault();
+});</script></body></html>

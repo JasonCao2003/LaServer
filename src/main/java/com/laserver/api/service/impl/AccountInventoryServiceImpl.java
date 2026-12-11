@@ -88,6 +88,7 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
     private final ForgeRateService forgeRateService;
     private final ForgeRateConverter forgeRateConverter;
     private final ConfigFileReader configFileReader;
+    private final com.fasterxml.jackson.databind.ObjectMapper json;
 
     // ==================== 消耗品与魔法 ====================
 
@@ -490,7 +491,34 @@ public class AccountInventoryServiceImpl implements AccountInventoryService {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("unlocks", items);
         body.put("unlocks_total_count", items.size());
+        var limits = configFileReader.readJsonObject("unlock_limits.json");
+        int budget = limits == null ? 142952 : limits.getInt("legacy_max_bytes", 142952);
+        try {
+            if (json.writeValueAsBytes(body).length > budget) {
+                items.sort(java.util.Comparator.comparingInt(AccountInventoryServiceImpl::unlockPriority));
+                int used = 64; // Covers envelope and count even for a ten-digit item count.
+                int keep = 0;
+                for (var item : items) {
+                    used += json.writeValueAsBytes(item).length + 1;
+                    if (used > budget) break;
+                    keep++;
+                }
+                items.subList(keep, items.size()).clear();
+                body.put("unlocks_total_count", keep);
+            }
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            throw new IllegalStateException("无法序列化解锁列表", e);
+        }
         return body;
+    }
+
+    private static int unlockPriority(Map<String, Object> item) {
+        String name = String.valueOf(item.get("name"));
+        if (name.startsWith("emote_upgrade_")) return 0;
+        if (name.contains("_Wing_") || name.contains("_Cape") || name.endsWith("Wing")) return 1;
+        if (name.startsWith("CharSkyKid_")) return 2;
+        if (name.startsWith("Char") || name.startsWith("NPC_") || name.startsWith("Nest_")) return 4;
+        return "level".equals(item.get("type")) ? 5 : 3;
     }
 
     @Override

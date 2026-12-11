@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`generic_shop_def`")
 public class GenericShopDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String shopName;
     private String name;

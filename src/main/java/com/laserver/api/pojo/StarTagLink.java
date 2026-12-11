@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`star_tag_link`")
 public class StarTagLink {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String tagName;

@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`event_schedule`")
 public class EventSchedule {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private String duration;

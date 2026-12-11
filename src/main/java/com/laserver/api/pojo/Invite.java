@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`invite`")
 public class Invite {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String inviterUserId;
     private String tokenId;

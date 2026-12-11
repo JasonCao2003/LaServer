@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`consumable_def`")
 public class ConsumableDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private Long consumableId;
     private String name;

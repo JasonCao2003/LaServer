@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`achievement_def`")
 public class AchievementDef {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String achievementId;
     private String name;

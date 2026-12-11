@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`external_account_friend`")
 public class ExternalAccountFriend {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private String externalAccountId;

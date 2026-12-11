@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`map_definition`")
 public class MapDefinition {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String defType;
     private String name;

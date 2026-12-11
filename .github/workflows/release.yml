@@ -60,6 +60,7 @@ jobs:
           cp LaServer/build/laserver-api-0.1.0-SNAPSHOT.jar dist/laserver-all-in-one/laserver-api.jar
           cp -r LaServer/data dist/laserver-all-in-one/data
           cp LaServer/scripts/start.sh dist/laserver-all-in-one/start.sh
+          cp LaServer/scripts/stop.sh dist/laserver-all-in-one/stop.sh
           chmod +x dist/laserver-all-in-one/start.sh
           cp LaRoom/target/laroom-0.1.0-SNAPSHOT.jar dist/laserver-all-in-one/laroom/laroom.jar
           cp LaRoom/target/native/liblaroom_skyenet.so dist/laserver-all-in-one/laroom/native/

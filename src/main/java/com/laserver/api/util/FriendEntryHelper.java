@@ -106,6 +106,9 @@ public class FriendEntryHelper {
 
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("friend_id", friendId);
+        entry.put("user_id", friendId);
+        entry.put("relationship", "friend");
+        entry.put("status", friendship != null ? friendship.getStatus() : "active");
         entry.put("nickname", fs != null ? StrUtil.nullToEmpty(fs.getNickname()) : "");
         entry.put("abilities", fs != null ? parseIntList(fs.getAbilities()) : DEFAULT_ABILITIES);
         entry.put("hints", fs != null ? parseIntList(fs.getHints()) : List.of());

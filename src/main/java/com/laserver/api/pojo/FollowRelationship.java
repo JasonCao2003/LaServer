@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`follow_relationship`")
 public class FollowRelationship {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String followerId;
     private String followingId;

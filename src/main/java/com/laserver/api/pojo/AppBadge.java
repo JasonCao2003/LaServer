@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("`app_badge`")
 public class AppBadge {
 
-    @TableId(value = "`id`", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String userId;
     private Long badgeNumber;
